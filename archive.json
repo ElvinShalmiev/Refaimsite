@@ -1,0 +1,386 @@
+{
+  "as_of": "2026-12-02",
+  "artist": "REFAIM / רפאים",
+  "founded": 2022,
+  "city": "Tel Aviv-Yafo",
+  "motto": "Ometz, Raash & Mantra",
+  "releases": [
+    {
+      "title": "Heut",
+      "kind": "LP",
+      "date": "2025-03-19",
+      "date_note": "Bandcamp original; Apple track listing 2025-04-25; press announced Sound Effect release 2025-05-23; Echodelick edition 2025-08-01. Reconcile digital/physical dates with band.",
+      "url": "https://refaim.bandcamp.com/album/heut-3",
+      "tracks": [
+        [
+          "Kadma",
+          "02:13"
+        ],
+        [
+          "Heut",
+          "05:38"
+        ],
+        [
+          "Tehom Haneshia",
+          "05:45"
+        ],
+        [
+          "Iboga",
+          "04:31"
+        ],
+        [
+          "Tchusha",
+          "05:35"
+        ],
+        [
+          "Shir Le Tayo",
+          "05:17"
+        ],
+        [
+          "Sivuv",
+          "03:39"
+        ],
+        [
+          "Uttarakuru",
+          "05:37"
+        ],
+        [
+          "Or Va Zel",
+          "05:49"
+        ]
+      ],
+      "credits": "Roni G — drums, percussion, vocals; Elvin Shelly — bass; Yuval Manor — guitar, vocals, harmonium; Yotam Aloof — keys, 12-string guitar; Eldad Katz — percussion; Tavor Ben Dor — sitar on Or Va Zel. Engineering: Assaf Shahar; mix/master: Erik Wofford; artwork: Roni G & Svetta Knokh."
+    },
+    {
+      "title": "Olam Ha Tal",
+      "kind": "EP",
+      "date": "2026-10-19",
+      "url": "https://refaim.bandcamp.com/album/olam-ha-tal",
+      "tracks": [
+        [
+          "Olam Ha Tal",
+          "02:39"
+        ],
+        [
+          "Klemantina",
+          "08:33"
+        ],
+        [
+          "Tsiur O Chalom",
+          "05:08"
+        ],
+        [
+          "Tan Katan",
+          "03:51"
+        ]
+      ],
+      "credits": "Roni G — drums, percussion, vocals; Elvin Shelly — bass; Yuval Manor — guitars, vocals, harmonium, piano, synth; Yotam Aloof — keys on Klemantina; Assaf Shahar — backing vocals on Tsiur O Chalom, engineering and mix; master: Christian Bethge; artwork: Roni G & Chanan Gordon. Recorded at Junk Studios, May 2024."
+    }
+  ],
+  "sources": [
+    {
+      "category": "Official",
+      "title": "Linktree",
+      "url": "https://linktr.ee/refaim.music",
+      "note": "Official hub; Ometz, Raash & Mantra",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Official",
+      "title": "Instagram @refaim.music",
+      "url": "https://www.instagram.com/refaim.music/",
+      "note": "Profile URL from Linktree; post-level access blocked.",
+      "date": "",
+      "status": "linked_only"
+    },
+    {
+      "category": "Music",
+      "title": "Heut — Bandcamp",
+      "url": "https://refaim.bandcamp.com/album/heut-3",
+      "note": "9 tracks; official credits; digital and vinyl",
+      "date": "2025-03-19",
+      "status": "verified"
+    },
+    {
+      "category": "Music",
+      "title": "Olam Ha Tal — Bandcamp",
+      "url": "https://refaim.bandcamp.com/album/olam-ha-tal",
+      "note": "4 tracks; official credits; digital",
+      "date": "2026-10-19",
+      "status": "verified"
+    },
+    {
+      "category": "Music",
+      "title": "Spotify — REFAIM",
+      "url": "https://open.spotify.com/artist/6e7l3GftyEvEyTCDAnUQTh",
+      "note": "Artist ID confirmed through Spotify embed",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Music",
+      "title": "Heut — Apple Music",
+      "url": "https://music.apple.com/us/album/heut/6813790930",
+      "note": "Official Linktree destination",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Music",
+      "title": "Olam Ha Tal — Apple Music",
+      "url": "https://music.apple.com/us/album/olam-ha-tal-ep/6824051506",
+      "note": "Official Linktree destination",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Music",
+      "title": "Heut — MTS Music",
+      "url": "https://music.mts.ru/artist/21273295/albums/36210763",
+      "note": "Streaming listing",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Music",
+      "title": "Iboga — Amazon Music",
+      "url": "https://music.amazon.com/tracks/B0F632LFRB",
+      "note": "Track listing",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Discovery",
+      "title": "TIDAL artist radio",
+      "url": "https://tidal.com/mix/00041a08fa0d72e6a642b29ed068fb",
+      "note": "Algorithmic artist radio, not a human-curated playlist",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Video",
+      "title": "Olam Ha Tal — full EP",
+      "url": "https://www.youtube.com/watch?v=Ih3NWo7VEX4",
+      "note": "Official Linktree destination; playback not inspected",
+      "date": "",
+      "status": "linked_only"
+    },
+    {
+      "category": "Video",
+      "title": "Weekend in Klil",
+      "url": "https://www.youtube.com/watch?v=7EZWxyKvlqA",
+      "note": "Official Linktree destination; playback not inspected",
+      "date": "",
+      "status": "linked_only"
+    },
+    {
+      "category": "Video",
+      "title": "Heut — full album",
+      "url": "https://www.youtube.com/watch?v=ZsADHVbft1k",
+      "note": "Official Linktree destination; playback not inspected",
+      "date": "",
+      "status": "linked_only"
+    },
+    {
+      "category": "Video",
+      "title": "Sivuv — official video",
+      "url": "https://www.youtube.com/watch?v=9WK80OMeil8",
+      "note": "Embedded by Psychedelic Baby; playback not inspected",
+      "date": "",
+      "status": "linked_only"
+    },
+    {
+      "category": "Video",
+      "title": "Iboga — official video",
+      "url": "https://www.youtube.com/watch?v=gYy49ivNc_c",
+      "note": "Embedded by Izraelinfo; playback not inspected",
+      "date": "",
+      "status": "linked_only"
+    },
+    {
+      "category": "Video",
+      "title": "Heut — Live at Hamiflat",
+      "url": "https://www.youtube.com/watch?v=vzqYg7yr0qI",
+      "note": "YouTube listing; photographer Roy Hominer (Hebrew credit: רועי הומינר)",
+      "date": "2023-04-30",
+      "status": "verified"
+    },
+    {
+      "category": "Press",
+      "title": "It’s Psychedelic Baby Magazine — Sivuv premiere",
+      "url": "https://www.psychedelicbabymag.com/2025/04/sivuv-by-refaim-new-album-heut.html",
+      "note": "Premiere and debut album coverage; mentions May 23 release",
+      "date": "2025-04",
+      "status": "verified"
+    },
+    {
+      "category": "Press",
+      "title": "Prog Rock Journal — Olam Ha Tal",
+      "url": "https://progrockjournal.com/news-refaim-unveil-official-full-stream-for-new-four-track-ep-olam-ha-tal/",
+      "note": "Full EP stream announcement",
+      "date": "2026-11-29",
+      "status": "verified"
+    },
+    {
+      "category": "Press",
+      "title": "Kulturforum — Munich concert report",
+      "url": "https://gerhardemmerkunst.wordpress.com/tag/heut/",
+      "note": "Review and concert photos; permission required to reuse",
+      "date": "2025-11-14",
+      "status": "verified"
+    },
+    {
+      "category": "Press",
+      "title": "Izraelinfo — Hungarian music coverage",
+      "url": "https://izraelinfo.com/2026/06/12/heti-klipzur-izraeli-koncertajanlo-meridiano-asaf-avidan-ipo/",
+      "note": "Slice of Gathering event and Iboga video",
+      "date": "2026-06-12",
+      "status": "verified"
+    },
+    {
+      "category": "Radio",
+      "title": "KZradio — Shaking Dust from Indienegev",
+      "url": "https://www.kzradio.net/shows/or-bazaviot/66802",
+      "note": "Heut; Iboga",
+      "date": "2025-11-17",
+      "status": "verified"
+    },
+    {
+      "category": "Radio",
+      "title": "KZradio — Blue Velvet: באולפן עם רפאים",
+      "url": "https://www.kzradio.net/shows/blue-velvet/67988",
+      "note": "In-studio program: Tehom Haneshia, Heut, Tchusha, Track 1, Sivuv, Uttarakuru",
+      "date": "2026-03-03",
+      "status": "verified"
+    },
+    {
+      "category": "Radio",
+      "title": "KZradio — Mental Skull",
+      "url": "https://www.kzradio.net/shows/migdalor/70159",
+      "note": "Klemantina",
+      "date": "2026-10-26",
+      "status": "verified"
+    },
+    {
+      "category": "Radio",
+      "title": "KZradio — Such a Weird Memory",
+      "url": "https://www.kzradio.net/shows/asaf-kaplan-show/70466",
+      "note": "Iboga",
+      "date": "2026-11-21",
+      "status": "verified"
+    },
+    {
+      "category": "Radio",
+      "title": "Podbean — Shaking Dust from Indienegev",
+      "url": "https://kzradio.podbean.com/e/uri-zer-aviv-shaking-dust-from-indienegev-17-11-25/",
+      "note": "Syndication of KZradio episode; not a separate play",
+      "date": "2025-11-17",
+      "status": "verified"
+    },
+    {
+      "category": "Discovery",
+      "title": "Nothing’s Going to Happen — 2025 archive",
+      "url": "https://hairybreath.blogspot.com/2025/",
+      "note": "Search index shows REFAIM — Heut; page not accessible",
+      "date": "",
+      "status": "indexed_only"
+    },
+    {
+      "category": "Discovery",
+      "title": "SKURREAL — Bandcamp collection",
+      "url": "https://bandcamp.com/skurreal",
+      "note": "Public collection containing Olam Ha Tal; not a playlist",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Discovery",
+      "title": "tunr — Israel genre discovery",
+      "url": "https://www.tunr.org/dive/genre/israel",
+      "note": "Olam Ha Tal indexed; not a human-curated playlist",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Live",
+      "title": "Mazkeka — Taftir + Refaim",
+      "url": "https://mazkeka.com/en/event/3912/",
+      "note": "Jerusalem; 17 September Wednesday; 2025 inferred from calendar and debut context",
+      "date": "2025-09-17",
+      "status": "date_inferred"
+    },
+    {
+      "category": "Live",
+      "title": "Neue Welt — Ingolstadt",
+      "url": "https://ingolstadt.live/event/refaim-id-owhz/",
+      "note": "Official municipal event listing; REFAIM credited photo",
+      "date": "2025-11-12",
+      "status": "verified"
+    },
+    {
+      "category": "Live",
+      "title": "Emek Live — Ruti",
+      "url": "https://emeklive.co.il/ruti-refaim-17-4/97y2Dn",
+      "note": "Pardes Hanna; Deadheads Union",
+      "date": "2026-04-17",
+      "status": "verified"
+    },
+    {
+      "category": "Live",
+      "title": "Slow Club — LAUDARE + REFAIM",
+      "url": "https://www.slowclub-freiburg.de/veranstaltungen/laudare-refaim",
+      "note": "Freiburg; venue listing and credited band photo",
+      "date": "2026-10-23",
+      "status": "verified"
+    },
+    {
+      "category": "Live",
+      "title": "Habizayon — event listings",
+      "url": "https://habizayon.com/events/list/page/2?tribe-bar-date=2026-02-22",
+      "note": "Embedded Instagram post; exact event date not yet verified",
+      "date": "",
+      "status": "indexed_only"
+    },
+    {
+      "category": "Store",
+      "title": "Echodelick Records — Heut",
+      "url": "https://echodelickrecords.bandcamp.com/album/heut",
+      "note": "White vinyl marked sold out; label edition date",
+      "date": "2025-08-01",
+      "status": "verified"
+    },
+    {
+      "category": "Store",
+      "title": "Beatnik — Heut vinyl",
+      "url": "https://www.beatnik.co.il/product/refaim-heut/",
+      "note": "Israel retailer listing; inventory not verified",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Store",
+      "title": "Joe Records — Heut vinyl",
+      "url": "https://www.joe.gr/product/refaim-2-heut-vinyl/",
+      "note": "Greek retailer; Sound Effect Records",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Store",
+      "title": "Copper Feast Records — Heut vinyl",
+      "url": "https://copperfeastrecords.com/products/refaim-heut-vinyl",
+      "note": "Retail listing; inventory not verified",
+      "date": "",
+      "status": "verified"
+    },
+    {
+      "category": "Store",
+      "title": "eBay UK — Heut vinyl",
+      "url": "https://www.ebay.co.uk/itm/187662626158",
+      "note": "Reseller listing; not official band stock",
+      "date": "",
+      "status": "verified"
+    }
+  ]
+}

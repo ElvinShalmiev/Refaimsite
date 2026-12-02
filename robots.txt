@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /*/hq.html
+Disallow: /hq.html
