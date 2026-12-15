@@ -1,312 +1,351 @@
 "use strict";
 const icons = {
-  spark: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>`,
   menu: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
   external: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>`,
   arrow: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
-  globe: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></svg>`,
   close: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg>`,
 };
+const brand =
+  '<span class="brand"><span class="seal"><img src="emblem.webp" alt=""></span>Refaim</span>';
 // Render the page before attaching controls.
 document.body.innerHTML = /* HTML */ `
-<a href="#main" class="skip">Skip to content</a>
-<div id="loader">
-  <div>
-    <span class="brand">${icons.spark} Refaim</span>
-    <p>Between noise and mantra.</p>
-  </div>
-  <div class="progress spread micro">
-    <b></b>
-    Loading
-    <output>000</output>
-  </div>
-</div>
-<header data-r="150" style="--y: -14px">
-  <div class="shell spread">
-    <a href="#home"><span class="brand">${icons.spark} Refaim</span></a>
-    <nav class="row"></nav>
-    <div class="row">
-      <div class="clock chip">
-        <span>Local time</span>
-        <time>9:41am</time>
-        •
-        <div id="date">12 March, 2025</div>
-      </div>
-      <button class="chip" id="toggle" aria-label="Menu">
-        ${icons.menu}
-        <span>Menu</span>
-      </button>
+  <a href="#main" class="skip">Skip to content</a>
+  <div id="loader">
+    <div>
+      ${brand}
+      <p>Between noise and mantra.</p>
+    </div>
+    <div class="progress spread micro">
+      <b></b>
+      Loading
+      <output>000</output>
     </div>
   </div>
-</header>
-<main id="main">
-  <section id="home">
-    <img
-      id="portrait"
-      alt="The four members of Refaim outdoors at dusk"
-      fetchpriority="high"
-      src="refaim.webp"
-    />
-    <canvas aria-hidden="true"></canvas>
-    <div class="mark" data-r="300" aria-hidden="true">REFAIM</div>
-    <div class="shell hero">
-      <div class="left">
-        <div data-r="200">
-          <span class="eye">Psychedelic rock · South Tel Aviv</span>
+  <header data-r="150" style="--y: -14px">
+    <div class="shell spread">
+      <a href="#home">${brand}</a>
+      <nav class="row"></nav>
+      <div class="row">
+        <div class="clock chip">
+          <span>Local time</span>
+          <time>9:41am</time>
+          •
+          <div id="date">12 March, 2025</div>
         </div>
-        <h1>
-          <span class="clip"><span>Between noise</span></span>
-          <span class="clip"><span>and mantra.</span></span>
-        </h1>
-        <div class="actions" data-r="750">
-          <div class="row">
-            <a class="pill light" href="https://linktr.ee/refaim.music">
-              Listen now
-              <i>${icons.external}</i>
-            </a>
-            <a
-              class="pill outline plain"
-              href="https://www.youtube.com/watch?v=y5NXs6S0v8s"
-            >
-              Watch live
-            </a>
+        <button
+          class="chip"
+          id="toggle"
+          aria-label="Menu"
+          aria-haspopup="dialog"
+        >
+          ${icons.menu}
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home">
+      <img
+        id="portrait"
+        alt="The four members of Refaim outdoors at dusk"
+        fetchpriority="high"
+        src="refaim.webp"
+      />
+      <canvas aria-hidden="true"></canvas>
+      <div class="mark" data-r="300" aria-hidden="true">REFAIM</div>
+      <div class="shell hero">
+        <div class="left">
+          <div data-r="200">
+            <span class="eye">Psychedelic rock · South Tel Aviv</span>
+          </div>
+          <h1>
+            <span class="clip"><span>Between noise</span></span>
+            <span class="clip"><span>and mantra.</span></span>
+          </h1>
+          <div class="actions" data-r="750">
+            <div class="row">
+              <a class="pill light" href="#works">
+                Listen now
+                <i>${icons.arrow}</i>
+              </a>
+              <a class="pill outline plain" href="#live"> Watch live </a>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="right">
-        <div data-r="400" style="--s: 0.96">
-          <div class="deck row">
-            <img alt="" src="olam-ha-tal.webp" />
-            <div class="info">
-              <a aria-live="polite" href="https://linktr.ee/refaim.music">
-                <small>EP · 2026</small>
-                <strong>Olam Ha Tal ↗</strong>
-              </a>
-              <div class="spread">
-                <div class="dots row">
-                  <b class="active"></b>
-                  <b></b>
-                  <b></b>
-                </div>
-                <div class="row">
-                  <button aria-label="Previous">${icons.arrow}</button>
-                  <button aria-label="Next">${icons.arrow}</button>
+        <div class="right">
+          <div data-r="400" style="--s: 0.96">
+            <div class="deck row">
+              <img alt="" src="olam-ha-tal.webp" />
+              <div class="info">
+                <a aria-live="polite" href="#works"></a>
+                <div class="spread">
+                  <div class="dots row">
+                    <b class="active"></b>
+                    <b></b>
+                    <b></b>
+                  </div>
+                  <div class="row">
+                    <button aria-label="Previous">${icons.arrow}</button>
+                    <button aria-label="Next">${icons.arrow}</button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <div data-r="550">
-          <div class="channels row">
-            <a href="https://refaim.bandcamp.com/album/heut-3">
-              Bandcamp ${icons.external}
-            </a>
-            <a href="https://www.instagram.com/refaim.music/">
-              Instagram ${icons.external}
-            </a>
-            <a href="https://www.youtube.com/watch?v=y5NXs6S0v8s">
-              YouTube ${icons.external}
-            </a>
+          <div data-r="550">
+            <div class="channels row">
+              <a href="${band.bandcamp}"> Bandcamp ${icons.external} </a>
+              <a href="${band.instagram}"> Instagram ${icons.external} </a>
+              <a
+                href="https://www.youtube.com/watch?v=${band.videos[0].youtube}"
+              >
+                YouTube ${icons.external}
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div data-r="900" style="--y: 0px">
-      <div class="shell spread bar micro">
-        <span>Formed in 2022</span>
-        <span>Sound Effect Records</span>
-        <a href="#about">Scroll to explore　↓</a>
-      </div>
-    </div>
-  </section>
-  <section class="shell" id="about">
-    <div class="globe">
-      ${icons.globe}
-      <span class="eye">The band</span>
-      <p class="row">
-        ${icons.globe} From South Tel Aviv to stages across Europe.
-      </p>
-    </div>
-    <div>
-      <h2 id="statement">
-        Refaim began in South Tel Aviv in 2022. Four musicians bring together
-        <span class="muted">
-          the steady pulse of krautrock, Mediterranean rhythms and the winding
-          melodies of Indian ragas.
-        </span>
-      </h2>
-      <div class="spread social">
-        <div>
-          <p>Find us online</p>
-          <div class="row">
-            <a
-              href="https://www.instagram.com/refaim.music/"
-              aria-label="Instagram"
-            >
-              ◎
-            </a>
-            <a
-              href="https://refaim.bandcamp.com/album/heut-3"
-              aria-label="Bandcamp"
-            >
-              ◢
-            </a>
-            <a
-              href="https://www.youtube.com/watch?v=y5NXs6S0v8s"
-              aria-label="YouTube"
-            >
-              ▸
-            </a>
-          </div>
+      <div data-r="900" style="--y: 0px">
+        <div class="shell spread bar micro">
+          <span>Formed in 2022</span>
+          <span>Sound Effect Records</span>
+          <a href="#about">Scroll to explore　↓</a>
         </div>
-        <a
-          class="pill outline"
-          href="https://drive.google.com/drive/folders/1SOhMGXUVqz9tsuO9L0XpnehwaX_aR1vM"
-        >
-          Press kit
-          <i>${icons.external}</i>
-        </a>
       </div>
-    </div>
-  </section>
-  <section class="shell band">
-    <div><b>Noise</b></div>
-    <div><b>Into</b></div>
-    <div><b>${icons.arrow}</b></div>
-    <div><b>Mantra</b></div>
-  </section>
-  <section class="shell" id="works">
-    <span class="eye">Discography & film</span>
-    <h2>Music & videos</h2>
-    <div class="cards"></div>
-  </section>
-  <section class="shell" id="services">
-    <div class="eye">Lineup</div>
-    <h2>Meet Refaim</h2>
-    <div id="rows"></div>
-  </section>
-  <section class="shell">
-    <div class="panel" data-r="0" style="--y: 40px">
-      <div class="eye">By the numbers</div>
-      <h2>On record and on stage</h2>
-      <div class="numbers"></div>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="shell">
-    <div class="spread cta">
-      <h2>
-        <span class="clip"><span>Bring Refaim</span></span>
-        <span class="clip"><span>to your stage.</span></span>
-      </h2>
-      <button class="pill light contact">
-        Booking inquiry
-        <i>${icons.external}</i>
-      </button>
-    </div>
-    <div class="cols">
-      <div>
-        <span class="brand">${icons.spark} Refaim</span>
-        <p>Psychedelic rock from South Tel Aviv.</p>
-      </div>
-      <div>
-        <small>Band</small>
-        <a href="#about">About</a>
-        <a href="#services">Lineup</a>
-        <a
-          href="https://drive.google.com/drive/folders/1SOhMGXUVqz9tsuO9L0XpnehwaX_aR1vM"
-        >
-          Press kit ${icons.external}
-        </a>
-      </div>
-      <div>
-        <small>Listen & watch</small>
-        <a href="https://linktr.ee/refaim.music">Streaming platforms</a>
-        <a href="https://refaim.bandcamp.com/album/heut-3">Bandcamp</a>
-        <a href="https://www.youtube.com/watch?v=y5NXs6S0v8s">Live session</a>
-      </div>
-      <div>
-        <small>Connect</small>
-        <a href="https://www.instagram.com/refaim.music/">Instagram</a>
-        <a href="mailto:refaim.music@gmail.com">refaim.music@gmail.com</a>
-        <button class="contact">Contact</button>
-      </div>
-    </div>
-    <div class="legal spread">
-      <span>© 2026 Refaim. All rights reserved.</span>
-      <a href="#home">Back to top ↑</a>
-    </div>
-  </div>
-  <div class="mark" aria-hidden="true">REFAIM</div>
-</footer>
-<dialog id="menu" aria-label="Main menu">
-  <div class="shell spread">
-    <span class="brand">${icons.spark} Refaim</span>
-    <button class="chip close">${icons.close} Close</button>
-  </div>
-  <nav class="shell"></nav>
-  <div class="shell spread bar micro">
-    <span>
-      Local time —
-      <time></time>
-    </span>
-    <button class="contact">Booking inquiry →</button>
-  </div>
-</dialog>
-<dialog id="request" aria-label="Booking inquiry" data-lenis-prevent>
-  <div class="box">
-    <button aria-label="Close" class="close"><i>${icons.close}</i></button>
-    <form>
-      <div class="eye">Booking inquiry</div>
-      <h2>Tell us about your show.</h2>
-      <label>
-        Name
-        <input required placeholder="Your name" autocomplete="name" />
-      </label>
-      <label>
-        Email
-        <input
-          type="email"
-          required
-          placeholder="you@company.com"
-          autocomplete="email"
+    </section>
+    <section class="shell" id="about">
+      <div class="photo" data-r="0">
+        <img
+          src="sivuv.webp"
+          loading="lazy"
+          alt="Refaim together outside a theatre"
         />
-      </label>
-      <label>
-        Event
-        <textarea
-          rows="4"
-          required
-          placeholder="Date, venue, city and budget"
-        ></textarea>
-      </label>
-      <div class="spread">
+      </div>
+      <div>
+        <span class="eye">The band · רפאים</span>
+        <h2 id="statement">
+          Refaim began in South Tel Aviv in 2022. Four musicians bring together
+          <span class="muted"
+            >the steady pulse of krautrock, Mediterranean rhythms and the
+            winding melodies of Indian ragas.</span
+          >
+        </h2>
+        <div class="members" id="services">
+          ${band.players
+            .map(
+              ([name, role]) =>
+                `<div><strong>${name}</strong><p>${role}</p></div>`,
+            )
+            .join("")}
+        </div>
+        <a class="pill outline" href="#press"
+          >Press kit <i>${icons.arrow}</i></a
+        >
+      </div>
+    </section>
+    <section class="shell" id="works">
+      <div class="sectionHead spread">
+        <div>
+          <span class="eye">Discography</span>
+          <h2>On record</h2>
+        </div>
+        <div class="toggle row" role="group" aria-label="Choose a release">
+          ${band.releases
+            .map(
+              (record) =>
+                `<button data-album="${record.id}">${record.title}</button>`,
+            )
+            .join("")}
+        </div>
+      </div>
+      <div class="record" data-r="0">
+        <div class="sleeve"><img id="cover" loading="lazy" alt="" /></div>
+        <div class="player">
+          <div id="details" aria-live="polite"></div>
+          <div id="tracks" data-lenis-prevent></div>
+          <div id="streaming" class="row"></div>
+        </div>
+      </div>
+    </section>
+    <section id="live">
+      <div class="shell">
+        <div class="sectionHead spread">
+          <div>
+            <span class="eye">Shows & films</span>
+            <h2>Refaim live</h2>
+          </div>
+          <button class="contact pill light">
+            Book a show <i>${icons.external}</i>
+          </button>
+        </div>
+        <div id="dates"></div>
+        <div class="films">
+          ${band.videos
+            .map(
+              ({ label, title, poster, youtube }, i) => `
+       <figure data-r="${i * 90}">
+         <div class="screen">
+           <button data-film="${i}" aria-label="Watch ${title} on this page">
+             <img loading="lazy" src="${poster}" alt="">
+             <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></span>
+           </button>
+         </div>
+         <figcaption class="spread"><span>${title} <small>${label}</small></span>
+           <a href="https://www.youtube.com/watch?v=${youtube}" aria-label="Open ${title} on YouTube">YouTube ${icons.external}</a>
+         </figcaption>
+       </figure>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+    <section id="press" class="shell">
+      <div data-r="0">
+        <span class="eye">For promoters & media</span>
+        <h2>Press kit</h2>
         <p>
-          Demo form only. For bookings, email
-          <br />
-          <a href="mailto:refaim.music@gmail.com">refaim.music@gmail.com</a>
+          For high-resolution originals and technical riders, open the full kit.
         </p>
-        <button class="pill" type="submit">
-          <span>Send request</span>
+        <a class="pill" href="${band.press}"
+          >Full press kit<i>${icons.external}</i></a
+        >
+      </div>
+      <div class="downloads">
+        ${[
+          ["Band biography", "press-kit.txt", "TXT"],
+          ["Band photo", "refaim.webp", "WebP"],
+          ["Studio portrait", "portrait.webp", "WebP"],
+          ["Logo artwork", "refaim-logo.png", "PNG"],
+        ]
+          .map(
+            ([title, file, type]) => `
+      <a download href="${file}" class="spread">
+        ${type === "TXT" ? '<span class="print">R</span>' : `<img loading="lazy" alt="" src="${type === "PNG" ? "emblem.webp" : file}">`}
+        <strong>${title}</strong><small>${type}</small><i>${icons.arrow}</i>
+      </a>`,
+          )
+          .join("")}
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <div class="spread cta">
+        <h2>
+          <span class="clip"><span>Bring Refaim</span></span>
+          <span class="clip"><span>to your stage.</span></span>
+        </h2>
+        <button class="pill light contact">
+          Booking inquiry
           <i>${icons.external}</i>
         </button>
       </div>
-    </form>
-    <div class="success" hidden>
-      ${icons.spark}
-      <h2>Request received</h2>
-      <p>
-        This was a demo. No message was sent.
-        <br />
-        <a href="mailto:refaim.music@gmail.com">
-          Email Refaim to confirm your inquiry.
-        </a>
-      </p>
-      <button class="pill plain close">Close</button>
+      <div class="cols">
+        <div>
+          ${brand}
+          <p>Psychedelic rock from South Tel Aviv.</p>
+        </div>
+        <div>
+          <small>Band</small>
+          <a href="#about">About</a>
+          <a href="#services">Lineup</a>
+          <a href="#press"> Press kit ${icons.external} </a>
+        </div>
+        <div>
+          <small>Listen & watch</small>
+          <a href="${band.links}">Streaming platforms</a>
+          <a href="${band.bandcamp}">Bandcamp</a>
+          <a href="#live">Live session</a>
+        </div>
+        <div>
+          <small>Connect</small>
+          <a href="${band.instagram}">Instagram</a>
+          <a href="mailto:${band.email}">${band.email}</a>
+          <button class="contact">Contact</button>
+        </div>
+      </div>
+      <div class="legal spread">
+        <span>© 2026 Refaim. All rights reserved.</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
     </div>
-  </div>
-</dialog>
+    <div class="mark" aria-hidden="true">REFAIM</div>
+  </footer>
+  <dialog id="menu" aria-label="Main menu">
+    <div class="shell spread">
+      ${brand}
+      <button class="chip close">${icons.close} Close</button>
+    </div>
+    <nav class="shell"></nav>
+    <div class="shell spread bar micro">
+      <span>
+        Local time —
+        <time></time>
+      </span>
+      <button class="contact">Booking inquiry →</button>
+    </div>
+  </dialog>
+  <dialog id="request" aria-label="Booking inquiry" data-lenis-prevent>
+    <div class="box">
+      <button aria-label="Close" class="close"><i>${icons.close}</i></button>
+      <form>
+        <div class="eye">Booking inquiry</div>
+        <h2>Tell us about your show.</h2>
+        <label>
+          Name
+          <input
+            name="name"
+            maxlength="80"
+            required
+            placeholder="Your name"
+            autocomplete="name"
+          />
+        </label>
+        <label>
+          Email
+          <input
+            name="email"
+            type="email"
+            maxlength="120"
+            required
+            placeholder="you@company.com"
+            autocomplete="email"
+          />
+        </label>
+        <label>
+          Event
+          <textarea
+            name="event"
+            maxlength="500"
+            rows="4"
+            required
+            placeholder="Date, venue, city and budget"
+          ></textarea>
+        </label>
+
+        <p>
+          Send via your email app to
+          <a href="mailto:${band.email}">${band.email}</a>.
+        </p>
+        <div class="row choices">
+          <button class="pill" type="submit">
+            Open email<i>${icons.external}</i>
+          </button>
+          <button type="button" class="pill outline plain" id="copy">
+            Copy inquiry
+          </button>
+        </div>
+        <p id="status" role="status"></p>
+        <textarea
+          id="manual"
+          readonly
+          hidden
+          aria-label="Inquiry to copy"
+        ></textarea>
+      </form>
+    </div>
+  </dialog>
 `;
 
 const $ = (s) => document.querySelector(s),
@@ -350,16 +389,15 @@ if (!reduce)
     .catch(() => {});
 const menu = $("#menu"),
   request = $("#request"),
-  form = $("form"),
-  success = $(".success");
+  form = $("form");
 
 // Navigation and band content
 const links = [
   ["Home", "#home"],
   ["Music", "#works"],
-  ["Live", "https://www.youtube.com/watch?v=y5NXs6S0v8s"],
+  ["Live", "#live"],
   ["About", "#about"],
-  ["Lineup", "#services"],
+  ["Press", "#press"],
   ["Contact", ""],
 ];
 for (const nav of all("nav"))
@@ -382,124 +420,96 @@ for (const nav of all("nav"))
             "</button>";
     })
     .join("");
-const images = ["olam-ha-tal.webp", "heut.webp", "live.webp", "sivuv.webp"];
-const records = [
-  [
-    "EP · 2026",
-    "Olam Ha Tal",
-    "A four-track EP that takes its name from a haiku by Kobayashi Issa.",
-    "https://linktr.ee/refaim.music",
-    "4 tracks",
-    "Listen",
-  ],
-  [
-    "LP · 2025",
-    "Heut",
-    "The debut album, recorded live over a single weekend.",
-    "https://refaim.bandcamp.com/album/heut-3",
-    "9 tracks",
-    "Bandcamp",
-  ],
-  [
-    "Live session",
-    "Refaim live",
-    "Watch the quartet play together in a live session.",
-    "https://www.youtube.com/watch?v=y5NXs6S0v8s",
-    "Video",
-    "YouTube",
-  ],
-  [
-    "Music video",
-    "Sivuv",
-    "The seventh track from Heut, on film.",
-    "https://drive.google.com/file/d/1kzGZ8n0J5lwH_rpmmAvy8ulZJMjGg7Zb/view",
-    "Video",
-    "Watch",
-  ],
-];
-$(".cards").innerHTML = records
+// One Bandcamp frame at a time keeps the two albums from playing together.
+function selectAlbum(id) {
+  const record = band.releases.find((item) => item.id === id);
+  if (!record || $("#tracks").dataset.current === id) return;
+  $("#tracks").dataset.current = id;
+  all("[data-album]").forEach((button) =>
+    button.setAttribute("aria-pressed", button.dataset.album === id),
+  );
+  $("#cover").src = id + ".webp";
+  $("#cover").alt = record.title + " cover artwork";
+  $("#details").innerHTML =
+    `<small>${record.label} · ${record.tracks} tracks</small><h3>${record.title}</h3>`;
+  const player = document.createElement("iframe");
+  player.title = record.title + " — Bandcamp track player";
+  player.loading = "lazy";
+  player.src = `https://bandcamp.com/EmbeddedPlayer/album=${record.album}/size=large/bgcol=f9f5ea/linkcol=a6461e/artwork=small/tracklist=true/transparent=true/`;
+  player.height = 150 + record.tracks * 33;
+  $("#tracks").replaceChildren(player);
+  $("#streaming").innerHTML = [
+    ["Bandcamp", record.url],
+    ["Spotify", band.spotify],
+    ["Apple Music", record.apple],
+  ]
+    .map(([label, url]) => `<a href="${url}">${label} ${icons.external}</a>`)
+    .join("");
+}
+all("[data-album]").forEach(
+  (button) => (button.onclick = () => selectAlbum(button.dataset.album)),
+);
+selectAlbum(band.releases[0].id);
+
+// The selected film replaces its poster. Restore the previous one to stop playback.
+let activeFilm;
+for (const button of all("[data-film]")) {
+  button.onclick = () => {
+    if (activeFilm) {
+      activeFilm.frame.replaceWith(activeFilm.button);
+    }
+    const video = band.videos[button.dataset.film];
+    const frame = document.createElement("iframe");
+    frame.title = video.title;
+    frame.src =
+      "https://www.youtube-nocookie.com/embed/" + video.youtube + "?rel=0";
+    frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    button.replaceWith(frame);
+    frame.focus();
+    activeFilm = { button, frame };
+  };
+}
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const concerts = band.shows
+  .filter((show) => new Date(show.date + "T00:00:00") >= today)
+  .sort((a, b) => a.date.localeCompare(b.date));
+$("#dates").innerHTML = concerts
   .map(
-    ([type, name, desc, url, a, b], i) =>
-      '<div><a href="' +
-      url +
-      '"><article><img loading="lazy" alt="" src="' +
-      images[i] +
-      '"><div class="spread micro">' +
-      type +
-      "<i>" +
-      icons.external +
-      "</i></div><div><h3>" +
-      name +
-      "</h3><p>" +
-      desc +
-      '</p><span class="tag">' +
-      a +
-      '</span><span class="tag">' +
-      b +
-      " " +
-      icons.external +
-      "</span></div></article></a></div>",
-  )
-  .join("");
-const players = [
-  ["Yuval Manor", "Guitar & vocals"],
-  ["Roni G", "Drums & vocals"],
-  ["Elvin Shelly", "Bass"],
-  ["Tomer Ben", "Guitar"],
-];
-$("#rows").innerHTML = players
-  .map(
-    ([name, role], i) =>
-      '<div><a href="https://www.youtube.com/watch?v=y5NXs6S0v8s" class="service" aria-label="' +
-      name +
-      ", " +
-      role +
-      ' — watch live"><span>0' +
-      (i + 1) +
-      "</span><h3>" +
-      name +
-      '<small style="display:block;color:#888;margin-top:.4rem">' +
-      role +
-      "</small></h3><p>Watch the live session</p><i>" +
-      icons.external +
-      "</i></a></div>",
-  )
-  .join("");
-$(".numbers").innerHTML = [
-  [4, "Band members"],
-  [9, "Tracks on Heut"],
-  [4, "Tracks on Olam Ha Tal"],
-  [2, "European tours"],
-]
-  .map(
-    ([v, t]) =>
-      '<div><strong data-count="' + v + '">0</strong><p>' + t + "</p></div>",
+    (show) =>
+      `<div class="spread"><span>${show.date}</span><strong>${show.venue} · ${show.city}</strong>${show.tickets ? `<a href="${show.tickets}">Tickets ↗</a>` : ""}</div>`,
   )
   .join("");
 
-// Featured releases
+// Hero carousel links to the selected album or the live session.
+const features = [...band.releases, band.videos[0]];
 let index = 0;
-$(".deck").onclick = (e) => {
-  if (e.target.closest("a")) return;
-  const dir = e.target.closest("button") === $(".info button") ? -1 : 1;
-  index = (index + dir + 3) % 3;
-  const [type, name, , url] = records[index],
-    slot = $(".info a");
-  slot.href = url;
-  slot.innerHTML =
-    "<small>" + type + "</small><strong>" + name + " ↗</strong>";
-  $(".deck img").src = images[index];
-  all(".dots b").forEach((b, i) => b.classList.toggle("active", i === index));
-  if (!reduce)
+function feature(step = 0) {
+  index = (index + step + features.length) % features.length;
+  const item = features[index];
+  const slot = $(".info a");
+  slot.href = item.id ? "#works" : "#live";
+  slot.onclick = () => selectAlbum(item.id);
+  slot.innerHTML = `<small>${item.label}</small><strong>${item.id ? item.title : "Tchusha"} ↘</strong>`;
+  $(".deck img").src = item.poster || item.id + ".webp";
+  all(".dots b").forEach((dot, i) =>
+    dot.classList.toggle("active", index === i),
+  );
+  if (step && !reduce)
     slot.animate(
       [
-        { opacity: 0, transform: "translateY(" + 14 * dir + "px)" },
+        { opacity: 0, transform: "translateY(" + step * 14 + "px)" },
         { opacity: 1, transform: "none" },
       ],
       { duration: 380, easing: "ease-out" },
     );
+}
+$(".deck").onclick = (e) => {
+  if (!e.target.closest("a"))
+    feature(e.target.closest("button") === $(".info button") ? -1 : 1);
 };
-
+feature();
 // Local clock
 function clock() {
   const d = new Date(),
@@ -523,30 +533,19 @@ clock();
 setInterval(clock, 1000);
 
 // Menu and booking dialog
-let sending, reset;
 function open(d) {
-  clearTimeout(reset);
-  if (d === request) clearForm();
   lock(true);
   d.showModal();
   d.offsetWidth;
   d.classList.add("open");
 }
-function clearForm() {
-  form.reset();
-  form.hidden = false;
-  success.hidden = true;
-  form.querySelector("button").disabled = false;
-  $("form button span").textContent = "Send request";
-}
 async function close(d) {
   if (!d?.open) return;
-  clearTimeout(sending);
+
   d.classList.remove("open");
   await new Promise((r) => setTimeout(r, reduce ? 0 : 300));
   d.close();
   lock(false);
-  if (d === request) reset = setTimeout(clearForm, 300);
 }
 for (const d of [menu, request])
   d.oncancel = (e) => {
@@ -564,6 +563,7 @@ document.addEventListener("click", async (e) => {
   if (menu.open) await close(menu);
   if (el.matches(".contact")) return open(request);
   if (hash.startsWith("#")) {
+    if (location.hash !== hash) history.pushState(null, "", hash);
     scrollEnabled = false;
     setTimeout(() => {
       const top = $(hash).getBoundingClientRect().top + scrollY;
@@ -581,58 +581,57 @@ document.addEventListener("click", async (e) => {
   }
 });
 
-// Demo only. This form does not send or store messages.
+// The user's email app sends the inquiry. No form data goes to a server.
+function draft() {
+  const values = new FormData(form);
+  const subject = "Refaim booking inquiry";
+  const body = [
+    "Hello Refaim,",
+    "",
+    values.get("event").trim(),
+    "",
+    values.get("name").trim(),
+    values.get("email").trim(),
+  ].join("\r\n");
+  return { subject, body };
+}
+const statusText = $("#status");
+form.oninput = () => {
+  statusText.textContent = "";
+  $("#manual").hidden = true;
+};
 form.onsubmit = (e) => {
   e.preventDefault();
-  $("form button span").textContent = "Sending…";
-  $("form button").disabled = true;
-  sending = setTimeout(() => {
-    form.hidden = true;
-    success.hidden = false;
-    $(".success button").focus();
-  }, 650);
+  const { subject, body } = draft();
+  statusText.textContent =
+    "Send the draft in your email app. If it doesn’t open, copy your inquiry below.";
+  location.href = `mailto:${band.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
-
-// Scroll-driven statistics
-function count() {
-  for (const n of all("[data-count]")) {
-    const r = n.parentElement.getBoundingClientRect(),
-      progress = Math.min(
-        1,
-        Math.max(0, (innerHeight - r.top) / ((innerHeight + r.height) / 2)),
-      );
-    n.textContent = Math.round(n.dataset.count * (reduce ? 1 : progress));
+$("#copy").onclick = async () => {
+  if (!form.reportValidity()) return;
+  const { subject, body } = draft();
+  const content = `To: ${band.email}\nSubject: ${subject}\n\n${body}`;
+  try {
+    await navigator.clipboard.writeText(content);
+    statusText.textContent =
+      "Copied. Paste this into your email app and send it to " +
+      band.email +
+      ".";
+  } catch {
+    const fallback = $("#manual");
+    fallback.value = content;
+    fallback.hidden = false;
+    fallback.select();
+    statusText.textContent =
+      "Copy the selected text and paste it into your email app.";
   }
-}
-let pending = false;
-addEventListener("scroll", () => {
-  if (!pending) {
-    pending = true;
-    setTimeout(() => {
-      pending = false;
-      count();
-    }, 30);
-  }
-});
-addEventListener("resize", count);
-
+};
 // Entrance animations
 const delay = (el, t) => el.style.setProperty("--d", t + "ms");
-for (const [selector, step, y] of [
-  [".band>div", 120, 28],
-  [".cards>div", 90, 48],
-  ["#rows>div", 80, 24],
-  [".numbers>div", 90, 20],
-]) {
-  all(selector).forEach((el, i) => {
-    el.dataset.r = i * step;
-    el.style.setProperty("--y", y + "px");
-  });
-}
 all("[data-r]").forEach((el) => delay(el, el.dataset.r));
 all("h1 .clip").forEach((el, i) => delay(el, 250 + i * 120));
 all("footer .clip").forEach((el, i) => delay(el, i * 100));
-for (const h of all("#works h2,#services h2,.panel h2")) {
+for (const h of all("#works h2,#live h2,#press h2")) {
   h.innerHTML = "<span>" + h.textContent + "</span>";
   h.classList.add("clip");
   delay(h, 120);
@@ -661,7 +660,7 @@ const io = new IntersectionObserver((entries) =>
 // Intro loader
 const start = performance.now();
 requestAnimationFrame(function intro(now) {
-  const t = reduce ? 1 : Math.min(1, (now - start) / 1300),
+  const t = reduce ? 1 : Math.min(1, (now - start) / 950),
     v = Math.round(100 * (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2));
   $("output").textContent = String(v).padStart(3, "0");
   $(".progress b").style.width = v + "%";
@@ -672,7 +671,8 @@ requestAnimationFrame(function intro(now) {
       $("#loader").remove();
       ready = true;
       lock(false);
-      count();
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
       all("[data-r],.clip,.word").forEach((el) => io.observe(el));
     },
     reduce ? 0 : 700,
@@ -680,7 +680,7 @@ requestAnimationFrame(function intro(now) {
 });
 
 // Cursor trail and cover image
-if (!reduce) {
+if (!reduce && matchMedia("(any-pointer: fine)").matches) {
   const canvas = $("canvas"),
     cover = document.createElement("canvas"),
     brush = document.createElement("canvas");

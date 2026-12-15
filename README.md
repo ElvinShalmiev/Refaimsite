@@ -1,34 +1,16 @@
-# REFAIM / רפאים — official website + private HQ
+# REFAIM / רפאים
 
-Готовый статический сайт для GitHub Pages + приватный кабинет на Supabase. Не нужен npm, сборщик, сервер Node.js или платный хостинг для публичной части. Архив — снимок исследования от 02.12.2026, а не live-скан всех соцсетей.
+[Official site](https://elvinshalmiev.github.io/Refaimsite/) · GitHub Pages, main branch, repository root. No build step.
 
-## 1. Публикация сайта (GitHub Pages)
-1. Распакуйте ZIP. В репозитории GitHub создайте/выберите ветку `main`.
-2. Распакуйте ZIP и загрузите все файлы прямо в корень репозитория. Папок нет. `index.html` должен находиться рядом с `hq.html`, `site.css`, `archive.json` и `schema.sql`. Включая `.nojekyll` (Finder может скрывать файл).
-3. GitHub → Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)` → Save.
-4. Адрес будет `https://ВАШ-ЛОГИН.github.io/ИМЯ-РЕПОЗИТОРИЯ/`. Для HQ добавьте `hq.html` к этому адресу. Это шаблон адреса, не уже опубликованный сайт.
-5. Для своего домена: Settings → Pages → Custom domain; настройте DNS по инструкции GitHub и включите Enforce HTTPS. Не задавайте домен, пока не подтвердите владение им.
+## 1. Public website
 
-Git CLI (если репозиторий уже существует, сначала клонируйте его и перенесите файлы; не перезаписывайте старые файлы без проверки):
-
-```bash
-cd REFAIM_Site
-git init -b main
-git add .
-git commit -m "Launch REFAIM website and members HQ"
-git remote add origin https://github.com/YOUR-USER/YOUR-REPO.git
-git push -u origin main
-```
-
-Локальная проверка:
-
-```bash
-python3 -m http.server 8000
-# http://localhost:8000
-node ledger.test.js
-```
-
-Не открывайте `index.html` через file:// — браузер может заблокировать JSON. Используйте localhost либо Pages.
+- Edit the contact, lineup, links, releases, video IDs and shows in `band.js`. Keep public files together at the repository root. Only publish confirmed details.
+- Add each show to `band.shows` with `date` (YYYY-MM-DD), `city`, `venue` and an optional HTTPS `tickets` URL. Dates before the visitor’s current day are hidden. An empty list leaves the live session and booking link visible.
+- The Bandcamp album ID selects the track list. A release ID also names its square WebP cover. The first video is the featured session. YouTube loads when a visitor chooses a video.
+- Booking opens a draft in the visitor's mail app. The visitor sends the email. Copy inquiry also works without a configured mail app. No messages are saved by the site.
+- `app.js` renders the public page. `styles.js` holds its styles. Keep the social preview, canonical URL and MusicGroup metadata in `index.html` current when changing domains or releases.
+- Preview with `python3 -m http.server 8000` from the repository root. Visit http://localhost:8000/ and check both albums, films, downloads, booking, phone layout and keyboard navigation. After pushing, check the Pages workflow and the public URL.
+- Keep the HQ files in place. The dashboard uses its own scripts, configuration, and both `site.css` and `hq.css`. Never commit private data or secret keys.
 
 ## 2. Закрытый HQ — реальное подключение (обязательно для финансов)
 1. Создайте **новый** проект на https://supabase.com/dashboard. Регион и тариф выберите сами. Не используйте существующую рабочую/семейную базу.
@@ -69,16 +51,12 @@ DEMO-2,2026-12-02,member_expense,Studio,250,Member A,Member A=125|Member B=125
 
 Типы: `opening_cash`, `opening_member`, `member_expense`, `cash_expense`, `income`, `contribution`, `reimbursement`. Даты ISO YYYY-MM-DD (или стандартный серийный номер даты Excel), суммы в ₪ с точкой. Входные данные должны быть предварительно сверены. Экспорт — полный отчёт, включает voided rows и необязательные references; не предназначен для слепого повторного импорта. Для реального Excel нужно согласовать его столбцы, начальные остатки и правила распределения расходов.
 
-## 3. Редактирование и дальнейшее развитие
-- `archive.json` — релизы, треки, кредиты, публикации, радио, концерты, магазины и отметки качества источника. `sources.csv` — переносимый каталог. Синхронизируйте при обновлении.
-- `site.js` — отрисовка, переводы, цены, картинки и ссылки. EN/HE работает для основных разделов и навигации; имена источников, кредиты и оригинальные названия оставлены без перевода. HQ пока на английском.
-- `site.css` / `hq.css` — дизайн, адаптивность.
-- `press-kit.txt` — текстовый EPK. Дополнить реальными контактами, утверждёнными пресс-фото, райдером и логотипом.
-- Добавьте в корень репозитория оригинальные обложки, логотип и фото группы (только с согласованными правами); замените URL в `site.js` и `index.html`. Обложки сейчас используют ссылки с официального Linktree; видео — официальные/найденные YouTube thumbnails и проигрыватель по клику. В среде сборки внешние изображения не скачались; предусмотрены текстовые fallback. Фото сторонних авторов — ссылки на оригинальные галереи, не копии. Винилы показаны условными иллюстрациями, не фото товара. Футболки — запрос в Instagram без выдуманной цены/наличия.
-- Покупки идут через официальный Bandcamp; платежей внутри сайта нет. Для собственного checkout нужны договорённости о ценах, налогах, доставке, возвратах, остатках и платёжный провайдер с backend/webhooks. Не собирайте данные банковских карт самостоятельно.
-- Будущие шоу, архивные даты, цены, состав группы и права на фото нужно подтвердить перед публикацией. В архиве есть непроверенные leads, они подписаны. Нет выдуманных мероприятий, плейлистов и статистики.
+## 3. Материалы сайта
+
+- Актуальный текст для прессы хранится в `press-kit.txt`. Полные материалы для прессы доступны по ссылке в `band.js`.
+- `archive.json` и `sources.csv` — справочные материалы. Публичная страница берёт данные из `band.js`.
 - HQ: ручные snapshots аналитики, задачи, репетиции, концерты, инвентарь как заметки, прогноз расходов, журнал изменений. Нет живых API Spotify for Artists / Google Calendar, автоматической синхронизации магазина, загрузки документов и уведомлений. Это следующие интеграции, требующие доступа и согласования.
 - Для реального использования: регулярно делайте резервные копии БД и проверяйте восстановление; ограничьте администраторов, включите MFA для Supabase dashboard, следите за журналами и отзывом пользователей. В этой поставке нет MFA для входа самих участников; если необходимо — реализовать до работы с чувствительными данными.
 
 ## 4. Проверка
-`node ledger.test.js` — тесты денежной логики, долей, погашения, отмены, CSV и дубликатов. Live Supabase не создан и не проверен с реальными аккаунтами; SQL и правила предоставлены как исходный код, перед эксплуатацией выполнить SECURITY-CHECK. Ничего не публиковалось и не менялось в существующих репозиториях.
+`node ledger.test.js` — тесты денежной логики, долей, погашения, отмены, CSV и дубликатов. Live Supabase не создан и не проверен с реальными аккаунтами; SQL и правила предоставлены как исходный код, перед эксплуатацией выполнить SECURITY-CHECK.
