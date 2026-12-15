@@ -163,7 +163,10 @@ document.body.innerHTML = /* HTML */ `
         <div class="sleeve"><img id="cover" loading="lazy" alt="" /></div>
         <div class="player">
           <div id="details" aria-live="polite"></div>
-          <div id="tracks" data-lenis-prevent></div>
+          <div id="tracks"></div>
+          <button id="openBandcamp" aria-haspopup="dialog">
+            Use Bandcamp player
+          </button>
           <div id="streaming" class="row"></div>
         </div>
       </div>
@@ -272,6 +275,23 @@ document.body.innerHTML = /* HTML */ `
     </div>
     <div class="mark" aria-hidden="true">REFAIM</div>
   </footer>
+  <dialog id="listen" aria-labelledby="nowPlaying" data-lenis-prevent>
+    <section>
+      <div class="spread">
+        <h2 id="nowPlaying"></h2>
+        <button class="close chip" autofocus>${icons.close} Close</button>
+      </div>
+      <div id="media"></div>
+      <div class="row">
+        <a id="externalTrack" target="_blank" rel="noopener"
+          >YouTube ${icons.external}</a
+        >
+        <a id="externalAlbum" target="_blank" rel="noopener"
+          >Bandcamp ${icons.external}</a
+        >
+      </div>
+    </section>
+  </dialog>
   <dialog id="menu" aria-label="Main menu">
     <div class="shell spread">
       ${brand}
@@ -420,7 +440,46 @@ for (const nav of all("nav"))
             "</button>";
     })
     .join("");
-// One Bandcamp frame at a time keeps the two albums from playing together.
+// Render tracks locally. Load a single third-party player only after a click.
+const listen = $("#listen");
+function playRelease(record, track) {
+  const frame = document.createElement("iframe");
+  const [title, start] = track ?? [record.title, 0];
+  frame.title = track ? title + " on YouTube" : record.title + " on Bandcamp";
+  frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  if (track) {
+    frame.src = `https://www.youtube-nocookie.com/embed/${record.video}?start=${start}&playsinline=1&rel=0`;
+  } else {
+    frame.src = `https://bandcamp.com/EmbeddedPlayer/album=${record.album}/size=large/bgcol=f9f5ea/linkcol=a6461e/artwork=small/tracklist=true/transparent=true/`;
+    frame.height = 150 + record.tracks.length * 33;
+  }
+  $("#nowPlaying").textContent = title;
+  $("#externalTrack").href =
+    `https://www.youtube.com/watch?v=${record.video}&t=${start}s`;
+  $("#externalAlbum").href = track
+    ? band.bandcamp + "track/" + title.toLowerCase().replaceAll(" ", "-")
+    : record.url;
+  $("#media").replaceChildren(frame);
+  open(listen);
+}
+listen.onclose = () => $("#media").replaceChildren();
+
+function trackButton(record, track, index) {
+  const [name, start] = track;
+  const end = record.tracks[index + 1]?.[1] ?? record.duration;
+  const seconds = end - start;
+  const duration =
+    Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  const button = document.createElement("button");
+  button.setAttribute("aria-label", "Open " + name + " on YouTube");
+  button.setAttribute("aria-haspopup", "dialog");
+  button.innerHTML = `<span class="trackPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></span>
+   <span>${name}</span><span>${duration}</span>`;
+  button.onclick = () => playRelease(record, track);
+  return button;
+}
+
 function selectAlbum(id) {
   const record = band.releases.find((item) => item.id === id);
   if (!record || $("#tracks").dataset.current === id) return;
@@ -431,13 +490,11 @@ function selectAlbum(id) {
   $("#cover").src = id + ".webp";
   $("#cover").alt = record.title + " cover artwork";
   $("#details").innerHTML =
-    `<small>${record.label} · ${record.tracks} tracks</small><h3>${record.title}</h3>`;
-  const player = document.createElement("iframe");
-  player.title = record.title + " — Bandcamp track player";
-  player.loading = "lazy";
-  player.src = `https://bandcamp.com/EmbeddedPlayer/album=${record.album}/size=large/bgcol=f9f5ea/linkcol=a6461e/artwork=small/tracklist=true/transparent=true/`;
-  player.height = 150 + record.tracks * 33;
-  $("#tracks").replaceChildren(player);
+    `<small>${record.label} · ${record.tracks.length} tracks</small><h3>${record.title}</h3>`;
+  $("#tracks").replaceChildren(
+    ...record.tracks.map((track, index) => trackButton(record, track, index)),
+  );
+  $("#openBandcamp").onclick = () => playRelease(record);
   $("#streaming").innerHTML = [
     ["Bandcamp", record.url],
     ["Spotify", band.spotify],
@@ -547,14 +604,14 @@ async function close(d) {
   d.close();
   lock(false);
 }
-for (const d of [menu, request])
+for (const d of [menu, request, listen])
   d.oncancel = (e) => {
     e.preventDefault();
     close(d);
   };
 document.addEventListener("click", async (e) => {
   const el = e.target.closest("button,a");
-  if (e.target === request) return close(request);
+  if (e.target === request || e.target === listen) return close(e.target);
   if (!el) return;
   if (el.id === "toggle") return open(menu);
   if (el.matches(".close")) return close(el.closest("dialog"));

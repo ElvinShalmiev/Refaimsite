@@ -6,7 +6,7 @@
 
 - Edit the contact, lineup, links, releases, video IDs and shows in `band.js`. Keep public files together at the repository root. Only publish confirmed details.
 - Add each show to `band.shows` with `date` (YYYY-MM-DD), `city`, `venue` and an optional HTTPS `tickets` URL. Dates before the visitor’s current day are hidden. An empty list leaves the live session and booking link visible.
-- The Bandcamp album ID selects the track list. A release ID also names its square WebP cover. The first video is the featured session. YouTube loads when a visitor chooses a video.
+- The track list renders locally. Each pair in `tracks` contains a song name and its start in seconds in the official full-release YouTube video. Use that video’s chapter markers and duration. Desktop visitors can also open the Bandcamp player. Direct platform links are always available. A release ID also names its square WebP cover. The first video is the featured session. YouTube loads when a visitor chooses a video.
 - Booking opens a draft in the visitor's mail app. The visitor sends the email. Copy inquiry also works without a configured mail app. No messages are saved by the site.
 - `app.js` renders the public page. `styles.js` holds its styles. Keep the social preview, canonical URL and MusicGroup metadata in `index.html` current when changing domains or releases.
 - Preview with `python3 -m http.server 8000` from the repository root. Visit http://localhost:8000/ and check both albums, films, downloads, booking, phone layout and keyboard navigation. After pushing, check the Pages workflow and the public URL.

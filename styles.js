@@ -641,11 +641,73 @@ h1 {
   letter-spacing: -0.03em;
   margin: 0.3rem 0 1rem;
 }
-#tracks iframe {
+#tracks button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto 1fr auto;
+  gap: .85rem;
+  align-items: center;
+  text-align: left;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+  padding: .65rem .15rem;
+  font-weight: 500;
+}
+#tracks button:last-child { border-bottom: 1px solid var(--line); }
+#tracks button span:last-child {
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  color: #70583f;
+}
+.trackPlay {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  background: var(--ink);
+  color: var(--gold);
+}
+#tracks button:is(:hover, :focus-visible) .trackPlay {
+  background: var(--gold);
+  color: var(--ink);
+}
+#openBandcamp { display: none; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  #openBandcamp {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: .2rem;
+  }
+}
+#listen {
+  padding: .75rem;
+  background: #120d09b8;
+  backdrop-filter: blur(10px);
+}
+#listen section {
+  margin: auto;
+  width: min(100%, 700px);
+  background: var(--ink);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#listen .spread, #listen .row { padding: 1rem; }
+#listen h2 { font-size: 1.25rem; }
+#listen .row { font-size: .95rem; color: var(--gold); gap: 1.5rem; }
+#listen a { padding: .35rem 0; }
+#media iframe {
   border: 0;
   display: block;
   width: 100%;
-  max-width: 700px;
+}
+#media iframe:not([height]) {
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  height: auto;
 }
 #streaming {
   gap: 1.4rem;
