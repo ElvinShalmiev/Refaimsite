@@ -206,7 +206,7 @@ document.body.innerHTML = /* HTML */ `
     <section id="press" class="shell">
       <div data-r="0">
         <span class="eye">For promoters & media</span>
-        <h2>Press kit</h2>
+        <h2>Press &amp; Radio</h2>
         <p>
           For high-resolution originals and technical riders, open the full kit.
         </p>
@@ -230,6 +230,41 @@ document.body.innerHTML = /* HTML */ `
           )
           .join("")}
       </div>
+      ${[
+        {
+          heading: "Articles",
+          items: [
+            ["Olam Ha Tal EP stream", "Prog Rock Journal", "29 Nov 2026", "https://progrockjournal.com/news-refaim-unveil-official-full-stream-for-new-four-track-ep-olam-ha-tal/"],
+            ["Slice of Gathering &amp; Iboga", "Izraelinfo", "12 Jun 2026", "https://izraelinfo.com/2026/06/12/heti-klipzur-izraeli-koncertajanlo-meridiano-asaf-avidan-ipo/"],
+            ["Live in Munich", "Kulturforum", "14 Nov 2025", "https://gerhardemmerkunst.wordpress.com/2025/11/14/refaim-schmierestehen-stattpark-olga-munchen-2025-11-13/"],
+            ["Sivuv premiere &amp; debut album Heut", "It’s Psychedelic Baby Magazine", "Apr 2025", "https://www.psychedelicbabymag.com/2025/04/sivuv-by-refaim-new-album-heut.html"],
+          ],
+        },
+        {
+          heading: "Radio broadcasts",
+          items: [
+            ["Such a Weird Memory", "KZradio", "21 Nov 2026", "https://www.kzradio.net/shows/asaf-kaplan-show/70466"],
+            ["Mental Skull", "KZradio", "26 Oct 2026", "https://www.kzradio.net/shows/migdalor/70159"],
+            ["Blue Velvet · <bdi lang='he'>באולפן עם רפאים</bdi>", "KZradio", "3 Mar 2026", "https://www.kzradio.net/shows/blue-velvet/67988"],
+            ["Shaking Dust from Indienegev", "KZradio", "17 Nov 2025", "https://www.kzradio.net/shows/or-bazaviot/66802", "https://kzradio.podbean.com/e/uri-zer-aviv-shaking-dust-from-indienegev-17-11-25/"],
+          ],
+        },
+      ].map(({ heading, items }) => `
+        <div class="coverage">
+          <h3>${heading}</h3>
+          <ul>
+            ${items.map(([title, source, date, url, replay]) => `
+              <li>
+                <a class="spread" href="${url}" target="_blank" rel="noopener noreferrer">
+                  <span><strong>${title}</strong>${source} · ${date}</span>
+                  ${icons.external}
+                </a>
+                ${replay ? `<a class="replay" href="${replay}" target="_blank" rel="noopener noreferrer">Listen on Podbean ${icons.external}</a>` : ""}
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `).join("")}
     </section>
   </main>
   <footer>
@@ -417,7 +452,7 @@ const links = [
   ["Music", "#works"],
   ["Live", "#live"],
   ["About", "#about"],
-  ["Press", "#press"],
+  ["Press & Radio", "#press"],
   ["Contact", ""],
 ];
 for (const nav of all("nav"))

@@ -805,6 +805,47 @@ figcaption a {
   margin-block: 1rem 1.75rem;
   font-size: 1rem;
 }
+#press .coverage {
+  align-self: start;
+  min-width: 0;
+}
+#press .coverage h3 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+#press .coverage ul {
+  list-style: none;
+}
+#press .coverage li {
+  border-top: 1px solid var(--line);
+}
+#press .coverage .spread {
+  padding-block: 1rem;
+}
+#press .coverage span {
+  color: #70583f;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+#press .coverage strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+}
+#press .coverage .replay {
+  display: inline-block;
+  padding-bottom: 1rem;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#press .coverage svg,
+#press .coverage a:is(:hover, :focus-visible) strong {
+  color: var(--accent);
+}
 .downloads a {
   padding: 1rem 0;
   border-top: 1px solid var(--line);
