@@ -9,7 +9,7 @@
 - The track list renders locally. Each pair in `tracks` contains a song name and its start in seconds in the official full-release YouTube video. Use that video’s chapter markers and duration. Desktop visitors can also open the Bandcamp player. Direct platform links are always available. A release ID also names its square WebP cover. The first video is the featured session. YouTube loads when a visitor chooses a video.
 - Booking opens a draft in the visitor's mail app. The visitor sends the email. Copy inquiry also works without a configured mail app. No messages are saved by the site.
 - `app.js` renders the public page. `styles.js` holds its styles. Keep the social preview, canonical URL and MusicGroup metadata in `index.html` current when changing domains or releases.
-- Preview with `python3 -m http.server 8000` from the repository root. Visit http://localhost:8000/ and check both albums, films, downloads, booking, phone layout and keyboard navigation. After pushing, check the Pages workflow and the public URL.
+- Preview with `python3 -m http.server 8000` from the repository root. Visit http://localhost:8000/ and check both albums, films, press and radio links, booking, phone layout and keyboard navigation. After pushing, check the Pages workflow and the public URL.
 - Keep the HQ files in place. The dashboard uses its own scripts, configuration, and both `site.css` and `hq.css`. Never commit private data or secret keys.
 
 ## 2. Закрытый HQ — реальное подключение (обязательно для финансов)
@@ -53,7 +53,6 @@ DEMO-2,2026-12-02,member_expense,Studio,250,Member A,Member A=125|Member B=125
 
 ## 3. Материалы сайта
 
-- Актуальный текст для прессы хранится в `press-kit.txt`. Полные материалы для прессы доступны по ссылке в `band.js`.
 - `archive.json` и `sources.csv` — справочные материалы. Публичная страница берёт данные из `band.js`.
 - HQ: ручные snapshots аналитики, задачи, репетиции, концерты, инвентарь как заметки, прогноз расходов, журнал изменений. Нет живых API Spotify for Artists / Google Calendar, автоматической синхронизации магазина, загрузки документов и уведомлений. Это следующие интеграции, требующие доступа и согласования.
 - Для реального использования: регулярно делайте резервные копии БД и проверяйте восстановление; ограничьте администраторов, включите MFA для Supabase dashboard, следите за журналами и отзывом пользователей. В этой поставке нет MFA для входа самих участников; если необходимо — реализовать до работы с чувствительными данными.

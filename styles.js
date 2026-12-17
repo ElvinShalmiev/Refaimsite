@@ -556,8 +556,7 @@ h1 {
   padding-block: 1.5rem 2rem;
   border-top: 1px solid var(--line);
 }
-.members strong,
-.downloads strong {
+.members strong {
   font-weight: 500;
 }
 .members p {
@@ -800,10 +799,8 @@ figcaption a {
   padding-block: 1.25rem;
   flex-wrap: wrap;
 }
-#press p {
-  max-width: 34ch;
-  margin-block: 1rem 1.75rem;
-  font-size: 1rem;
+#press h2 {
+  grid-column: 1 / -1;
 }
 #press .coverage {
   align-self: start;
@@ -846,32 +843,6 @@ figcaption a {
 #press .coverage a:is(:hover, :focus-visible) strong {
   color: var(--accent);
 }
-.downloads a {
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-}
-.downloads strong {
-  flex: 1;
-}
-.downloads img,
-.print {
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 0.65rem;
-  object-fit: cover;
-  background: var(--ink);
-  color: var(--gold);
-  font:
-    2rem Georgia,
-    serif;
-}
-.downloads i {
-  transform: rotate(90deg);
-  background: var(--ink);
-  color: var(--surface);
-}
 .cols {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -904,12 +875,8 @@ figcaption a {
   .screen button:hover .play {
     scale: 1.1;
   }
-  .downloads a:hover,
   #streaming a:hover {
     color: var(--accent);
-  }
-  .downloads a:hover i {
-    translate: 0 3px;
   }
   figcaption a:hover {
     color: var(--gold);

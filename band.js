@@ -5,8 +5,6 @@ const band = {
   spotify: "https://open.spotify.com/artist/6e7l3GftyEvEyTCDAnUQTh",
   bandcamp: "https://refaim.bandcamp.com/",
   links: "https://linktr.ee/refaim.music",
-  press:
-    "https://drive.google.com/drive/folders/1SOhMGXUVqz9tsuO9L0XpnehwaX_aR1vM",
   players: [
     ["Yuval Manor", "Guitar & vocals"],
     ["Roni G", "Drums & vocals"],

@@ -139,9 +139,6 @@ document.body.innerHTML = /* HTML */ `
             )
             .join("")}
         </div>
-        <a class="pill outline" href="#press"
-          >Press kit <i>${icons.arrow}</i></a
-        >
       </div>
     </section>
     <section class="shell" id="works">
@@ -204,32 +201,7 @@ document.body.innerHTML = /* HTML */ `
       </div>
     </section>
     <section id="press" class="shell">
-      <div data-r="0">
-        <span class="eye">For promoters & media</span>
-        <h2>Press &amp; Radio</h2>
-        <p>
-          For high-resolution originals and technical riders, open the full kit.
-        </p>
-        <a class="pill" href="${band.press}"
-          >Full press kit<i>${icons.external}</i></a
-        >
-      </div>
-      <div class="downloads">
-        ${[
-          ["Band biography", "press-kit.txt", "TXT"],
-          ["Band photo", "refaim.webp", "WebP"],
-          ["Studio portrait", "portrait.webp", "WebP"],
-          ["Logo artwork", "refaim-logo.png", "PNG"],
-        ]
-          .map(
-            ([title, file, type]) => `
-      <a download href="${file}" class="spread">
-        ${type === "TXT" ? '<span class="print">R</span>' : `<img loading="lazy" alt="" src="${type === "PNG" ? "emblem.webp" : file}">`}
-        <strong>${title}</strong><small>${type}</small><i>${icons.arrow}</i>
-      </a>`,
-          )
-          .join("")}
-      </div>
+      <h2>Press &amp; Radio</h2>
       ${[
         {
           heading: "Articles",
@@ -288,7 +260,7 @@ document.body.innerHTML = /* HTML */ `
           <small>Band</small>
           <a href="#about">About</a>
           <a href="#services">Lineup</a>
-          <a href="#press"> Press kit ${icons.external} </a>
+          <a href="#press">Press &amp; Radio</a>
         </div>
         <div>
           <small>Listen & watch</small>
