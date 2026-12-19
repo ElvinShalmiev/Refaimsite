@@ -46,71 +46,40 @@ document.body.innerHTML = /* HTML */ `
   </header>
   <main id="main" tabindex="-1">
     <section id="home">
-      <img
-        id="portrait"
-        alt="The four members of Refaim outdoors at dusk"
-        fetchpriority="high"
-        src="refaim.webp"
-      />
-      <canvas aria-hidden="true"></canvas>
-      <div class="mark" data-r="300" aria-hidden="true">REFAIM</div>
-      <div class="shell hero">
-        <div class="left">
-          <div data-r="200">
-            <span class="eye">Psychedelic rock · South Tel Aviv</span>
+      <div class="stage">
+        <img id="portrait" src="refaim.webp" alt="The four members of Refaim outdoors at dusk" fetchpriority="high">
+        <canvas aria-hidden="true"></canvas>
+        <div class="bill">
+          <div class="headline" data-r="250">
+            <h1>REFAIM</h1>
           </div>
-          <h1>
-            <span class="clip"><span>Between noise</span></span>
-            <span class="clip"><span>and mantra.</span></span>
-          </h1>
-          <div class="actions" data-r="750">
+          <div data-r="420">
+            <p class="location">Psychedelic rock <span aria-hidden="true">✷</span> South Tel Aviv</p>
+          </div>
+          <div class="actions" data-r="550">
             <div class="row">
-              <a class="pill light" href="#works">
-                Listen now
-                <i>${icons.arrow}</i>
-              </a>
-              <a class="pill outline plain" href="#live"> Watch live </a>
-            </div>
-          </div>
-        </div>
-        <div class="right">
-          <div data-r="400" style="--s: 0.96">
-            <div class="deck row">
-              <img alt="" src="olam-ha-tal.webp" />
-              <div class="info">
-                <a aria-live="polite" href="#works"></a>
-                <div class="spread">
-                  <div class="dots row">
-                    <b class="active"></b>
-                    <b></b>
-                    <b></b>
-                  </div>
-                  <div class="row">
-                    <button aria-label="Previous">${icons.arrow}</button>
-                    <button aria-label="Next">${icons.arrow}</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div data-r="550">
-            <div class="channels row">
-              <a href="${band.bandcamp}"> Bandcamp ${icons.external} </a>
-              <a href="${band.instagram}"> Instagram ${icons.external} </a>
-              <a
-                href="https://www.youtube.com/watch?v=${band.videos[0].youtube}"
-              >
-                YouTube ${icons.external}
-              </a>
+              <a class="pill light" href="#works">Listen now <i>${icons.arrow}</i></a>
+              <a class="pill outline plain" href="#live">Watch live</a>
             </div>
           </div>
         </div>
       </div>
-      <div data-r="900" style="--y: 0px">
-        <div class="shell spread bar micro">
-          <span>Formed in 2022</span>
-          <span>Sound Effect Records</span>
-          <a href="#about">Scroll to explore　↓</a>
+      <div class="liner shell spread">
+        <div class="deck row">
+          <img alt="" src="olam-ha-tal.webp" />
+          <div class="info">
+            <a aria-live="polite" href="#works"></a>
+            <div class="row">
+              <button aria-label="Previous">${icons.arrow}</button>
+              <button aria-label="Next">${icons.arrow}</button>
+            </div>
+          </div>
+        </div>
+        <a class="explore" href="#about">Scroll to explore ↓</a>
+        <div class="channels row">
+          <a href="${band.bandcamp}">Bandcamp ${icons.external}</a>
+          <a href="${band.instagram}">Instagram ${icons.external}</a>
+          <a href="https://www.youtube.com/watch?v=${band.videos[0].youtube}">YouTube ${icons.external}</a>
         </div>
       </div>
     </section>
@@ -124,13 +93,14 @@ document.body.innerHTML = /* HTML */ `
       </div>
       <div>
         <span class="eye">The band · רפאים</span>
-        <h2 id="statement">
+        <h2 class="mantra">Between noise<br>and mantra.</h2>
+        <p id="statement">
           Refaim began in South Tel Aviv in 2022. Four musicians bring together
           <span class="muted"
             >the steady pulse of krautrock, Mediterranean rhythms and the
             winding melodies of Indian ragas.</span
           >
-        </h2>
+        </p>
         <div class="members" id="services">
           ${band.players
             .map(
@@ -557,9 +527,6 @@ function feature(step = 0) {
   slot.onclick = () => selectAlbum(item.id);
   slot.innerHTML = `<small>${item.label}</small><strong>${item.id ? item.title : "Tchusha"} ↘</strong>`;
   $(".deck img").src = item.poster || item.id + ".webp";
-  all(".dots b").forEach((dot, i) =>
-    dot.classList.toggle("active", index === i),
-  );
   if (step && !reduce)
     slot.animate(
       [
@@ -693,7 +660,6 @@ $("#copy").onclick = async () => {
 // Entrance animations
 const delay = (el, t) => el.style.setProperty("--d", t + "ms");
 all("[data-r]").forEach((el) => delay(el, el.dataset.r));
-all("h1 .clip").forEach((el, i) => delay(el, 250 + i * 120));
 all("footer .clip").forEach((el, i) => delay(el, i * 100));
 for (const h of all("#works h2,#live h2,#press h2")) {
   h.innerHTML = "<span>" + h.textContent + "</span>";
@@ -771,7 +737,7 @@ if (!reduce && matchMedia("(any-pointer: fine)").matches) {
       .drawImage(
         source,
         (w - source.width * s) / 2,
-        (h - source.height * s) / 2,
+        0,
         source.width * s,
         source.height * s,
       );
@@ -848,5 +814,5 @@ if (!reduce && matchMedia("(any-pointer: fine)").matches) {
       }
     });
   };
-  source.src = "portrait.webp";
+  source.src = $("#portrait").src;
 }
