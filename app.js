@@ -10,38 +10,13 @@ const brand =
 // Render the page before attaching controls.
 document.body.innerHTML = /* HTML */ `
   <a href="#main" class="skip">Skip to content</a>
-  <div id="loader">
-    <div>
-      ${brand}
-      <p>Between noise and mantra.</p>
-    </div>
-    <div class="progress spread micro">
-      <b></b>
-      Loading
-      <output>000</output>
-    </div>
-  </div>
-  <header data-r="150" style="--y: -14px">
+  <header>
     <div class="shell spread">
-      <a href="#home">${brand}</a>
-      <nav class="row"></nav>
-      <div class="row">
-        <div class="clock chip">
-          <span>Local time</span>
-          <time>9:41am</time>
-          •
-          <div id="date">12 March, 2025</div>
-        </div>
-        <button
-          class="chip"
-          id="toggle"
-          aria-label="Menu"
-          aria-haspopup="dialog"
-        >
-          ${icons.menu}
-          <span>Menu</span>
-        </button>
-      </div>
+      <a href="#home" aria-label="Refaim home">${brand}</a>
+      <nav class="row" aria-label="Main"></nav>
+      <button class="chip" id="toggle" aria-haspopup="dialog">
+        Menu ${icons.menu}
+      </button>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -50,41 +25,20 @@ document.body.innerHTML = /* HTML */ `
         <img id="portrait" src="refaim.webp" alt="The four members of Refaim outdoors at dusk" fetchpriority="high">
         <canvas aria-hidden="true"></canvas>
         <div class="bill">
-          <div class="headline" data-r="250">
-            <h1>REFAIM</h1>
+          <h1>REFAIM</h1>
+          <p class="location">Psychedelic rock · South Tel Aviv</p>
+          <div class="actions row">
+            <a class="pill light" href="#works">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+              Listen now
+            </a>
+            <a class="watch row" href="#live">Watch live ${icons.arrow}</a>
           </div>
-          <div data-r="420">
-            <p class="location">Psychedelic rock <span aria-hidden="true">✷</span> South Tel Aviv</p>
-          </div>
-          <div class="actions" data-r="550">
-            <div class="row">
-              <a class="pill light" href="#works">Listen now <i>${icons.arrow}</i></a>
-              <a class="pill outline plain" href="#live">Watch live</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="liner shell spread">
-        <div class="deck row">
-          <img alt="" src="olam-ha-tal.webp" />
-          <div class="info">
-            <a aria-live="polite" href="#works"></a>
-            <div class="row">
-              <button aria-label="Previous">${icons.arrow}</button>
-              <button aria-label="Next">${icons.arrow}</button>
-            </div>
-          </div>
-        </div>
-        <a class="explore" href="#about">Scroll to explore ↓</a>
-        <div class="channels row">
-          <a href="${band.bandcamp}">Bandcamp ${icons.external}</a>
-          <a href="${band.instagram}">Instagram ${icons.external}</a>
-          <a href="https://www.youtube.com/watch?v=${band.videos[0].youtube}">YouTube ${icons.external}</a>
         </div>
       </div>
     </section>
     <section class="shell" id="about">
-      <div class="photo" data-r="0">
+      <div class="photo">
         <img
           src="sivuv.webp"
           loading="lazy"
@@ -113,10 +67,7 @@ document.body.innerHTML = /* HTML */ `
     </section>
     <section class="shell" id="works">
       <div class="sectionHead spread">
-        <div>
-          <span class="eye">Discography</span>
-          <h2>On record</h2>
-        </div>
+        <h2>Music</h2>
         <div class="toggle row" role="group" aria-label="Choose a release">
           ${band.releases
             .map(
@@ -126,7 +77,7 @@ document.body.innerHTML = /* HTML */ `
             .join("")}
         </div>
       </div>
-      <div class="record" data-r="0">
+      <div class="record">
         <div class="sleeve"><img id="cover" loading="lazy" alt="" /></div>
         <div class="player">
           <div id="details" aria-live="polite"></div>
@@ -141,10 +92,7 @@ document.body.innerHTML = /* HTML */ `
     <section id="live">
       <div class="shell">
         <div class="sectionHead spread">
-          <div>
-            <span class="eye">Shows & films</span>
-            <h2>Refaim live</h2>
-          </div>
+          <h2>Live</h2>
           <button class="contact pill light">
             Book a show <i>${icons.external}</i>
           </button>
@@ -154,7 +102,7 @@ document.body.innerHTML = /* HTML */ `
           ${band.videos
             .map(
               ({ label, title, poster, youtube }, i) => `
-       <figure data-r="${i * 90}">
+       <figure>
          <div class="screen">
            <button data-film="${i}" aria-label="Watch ${title} on this page">
              <img loading="lazy" src="${poster}" alt="">
@@ -212,45 +160,24 @@ document.body.innerHTML = /* HTML */ `
   <footer>
     <div class="shell">
       <div class="spread cta">
-        <h2>
-          <span class="clip"><span>Bring Refaim</span></span>
-          <span class="clip"><span>to your stage.</span></span>
-        </h2>
+        <h2>Bring Refaim to your stage.</h2>
         <button class="pill light contact">
           Booking inquiry
           <i>${icons.external}</i>
         </button>
       </div>
-      <div class="cols">
-        <div>
-          ${brand}
-          <p>Psychedelic rock from South Tel Aviv.</p>
-        </div>
-        <div>
-          <small>Band</small>
-          <a href="#about">About</a>
-          <a href="#services">Lineup</a>
-          <a href="#press">Press &amp; Radio</a>
-        </div>
-        <div>
-          <small>Listen & watch</small>
-          <a href="${band.links}">Streaming platforms</a>
-          <a href="${band.bandcamp}">Bandcamp</a>
-          <a href="#live">Live session</a>
-        </div>
-        <div>
-          <small>Connect</small>
-          <a href="${band.instagram}">Instagram</a>
-          <a href="mailto:${band.email}">${band.email}</a>
-          <button class="contact">Contact</button>
-        </div>
-      </div>
       <div class="legal spread">
-        <span>© 2026 Refaim. All rights reserved.</span>
+        <span>© 2026 Refaim</span>
+        <div class="channels row">
+          <a href="${band.instagram}">Instagram</a>
+          <a href="${band.bandcamp}">Bandcamp</a>
+          <a href="https://www.youtube.com/watch?v=${band.videos[0].youtube}">YouTube</a>
+          <a href="${band.links}">Streaming platforms</a>
+          <a href="mailto:${band.email}">${band.email}</a>
+        </div>
         <a href="#home">Back to top ↑</a>
       </div>
     </div>
-    <div class="mark" aria-hidden="true">REFAIM</div>
   </footer>
   <dialog id="listen" aria-labelledby="nowPlaying" data-lenis-prevent>
     <section>
@@ -275,13 +202,6 @@ document.body.innerHTML = /* HTML */ `
       <button class="chip close">${icons.close} Close</button>
     </div>
     <nav class="shell"></nav>
-    <div class="shell spread bar micro">
-      <span>
-        Local time —
-        <time></time>
-      </span>
-      <button class="contact">Booking inquiry →</button>
-    </div>
   </dialog>
   <dialog id="request" aria-label="Booking inquiry" data-lenis-prevent>
     <div class="box">
@@ -329,7 +249,7 @@ document.body.innerHTML = /* HTML */ `
           <button class="pill" type="submit">
             Open email<i>${icons.external}</i>
           </button>
-          <button type="button" class="pill outline plain" id="copy">
+          <button type="button" class="pill outline" id="copy">
             Copy inquiry
           </button>
         </div>
@@ -359,9 +279,8 @@ grid();
 addEventListener("resize", grid);
 history.scrollRestoration = "manual";
 window.scrollTo(0, 0);
-let lenis,
-  scrollEnabled = false,
-  ready = false;
+let lenis;
+let scrollEnabled = true;
 function lock(stop) {
   scrollEnabled = !stop;
   if (stop) lenis?.stop();
@@ -372,7 +291,6 @@ function lock(stop) {
     height: stop ? "100%" : "",
   });
 }
-lock(true);
 if (!reduce)
   import("https://unpkg.com/lenis@1.3.23/dist/lenis.mjs")
     .then(({ default: Lenis }) => {
@@ -399,24 +317,11 @@ const links = [
 ];
 for (const nav of all("nav"))
   nav.innerHTML = links
-    .map(([label, url], i) => {
-      const inside =
-        (nav.closest("dialog") ? "<span>0" + (i + 1) + "</span>" : "") + label;
-      return url
-        ? '<a style="--delay:' +
-            (80 + i * 45) +
-            'ms" href="' +
-            url +
-            '" ' +
-            (!i ? 'aria-current="page"' : "") +
-            ">" +
-            inside +
-            "</a>"
-        : '<button style="--delay:305ms" class="contact">' +
-            inside +
-            "</button>";
-    })
+    .map(([label, url]) =>
+      url ? `<a href="${url}">${label}</a>` : `<button class="contact">${label}</button>`,
+    )
     .join("");
+
 // Render tracks locally. Load a single third-party player only after a click.
 const listen = $("#listen");
 function playRelease(record, track) {
@@ -516,99 +421,58 @@ $("#dates").innerHTML = concerts
   )
   .join("");
 
-// Hero carousel links to the selected album or the live session.
-const features = [...band.releases, band.videos[0]];
-let index = 0;
-function feature(step = 0) {
-  index = (index + step + features.length) % features.length;
-  const item = features[index];
-  const slot = $(".info a");
-  slot.href = item.id ? "#works" : "#live";
-  slot.onclick = () => selectAlbum(item.id);
-  slot.innerHTML = `<small>${item.label}</small><strong>${item.id ? item.title : "Tchusha"} ↘</strong>`;
-  $(".deck img").src = item.poster || item.id + ".webp";
-  if (step && !reduce)
-    slot.animate(
-      [
-        { opacity: 0, transform: "translateY(" + step * 14 + "px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 380, easing: "ease-out" },
-    );
-}
-$(".deck").onclick = (e) => {
-  if (!e.target.closest("a"))
-    feature(e.target.closest("button") === $(".info button") ? -1 : 1);
-};
-feature();
-// Local clock
-function clock() {
-  const d = new Date(),
-    h = d.getHours();
-  all("time").forEach(
-    (el) =>
-      (el.textContent =
-        (h % 12 || 12) +
-        ":" +
-        String(d.getMinutes()).padStart(2, "0") +
-        (h < 12 ? "am" : "pm")),
-  );
-  $("#date").textContent =
-    d.getDate() +
-    " " +
-    d.toLocaleString("en", { month: "long" }) +
-    ", " +
-    d.getFullYear();
-}
-clock();
-setInterval(clock, 1000);
+// Menu, media and booking dialogs
+addEventListener("keydown", () => root.classList.add("keyboard"), true);
+addEventListener("pointerdown", () => root.classList.remove("keyboard"), true);
 
-// Menu and booking dialog
-function open(d) {
+function open(dialog) {
   lock(true);
-  d.showModal();
-  d.offsetWidth;
-  d.classList.add("open");
+  dialog.showModal();
+  dialog.offsetWidth;
+  dialog.classList.add("open");
 }
-async function close(d) {
-  if (!d?.open) return;
-
-  d.classList.remove("open");
-  await new Promise((r) => setTimeout(r, reduce ? 0 : 300));
-  d.close();
+async function close(dialog) {
+  if (!dialog.classList.contains("open")) return;
+  dialog.classList.remove("open");
+  await Promise.allSettled(dialog.getAnimations().map((a) => a.finished));
+  dialog.close();
   lock(false);
 }
-for (const d of [menu, request, listen])
-  d.oncancel = (e) => {
-    e.preventDefault();
-    close(d);
+for (const dialog of [menu, request, listen]) {
+  dialog.oncancel = (event) => {
+    event.preventDefault();
+    close(dialog);
   };
-document.addEventListener("click", async (e) => {
-  const el = e.target.closest("button,a");
-  if (e.target === request || e.target === listen) return close(e.target);
+}
+
+function goTo(hash, immediate = true) {
+  const target = document.getElementById(hash.slice(1)) || $("#home");
+  if (lenis) lenis.scrollTo(target, { immediate });
+  else target.scrollIntoView({ behavior: immediate ? "instant" : "smooth" });
+}
+// Font loading can change the vertical position of a deep link.
+if (location.hash) {
+  const hash = location.hash;
+  document.fonts.ready.then(() => {
+    if (location.hash === hash) goTo(hash);
+  });
+}
+addEventListener("popstate", () => goTo(location.hash));
+
+document.addEventListener("click", async (event) => {
+  const el = event.target.closest("button,a");
+  if (event.target === request || event.target === listen) return close(event.target);
   if (!el) return;
   if (el.id === "toggle") return open(menu);
   if (el.matches(".close")) return close(el.closest("dialog"));
   const hash = el.getAttribute("href") || "";
-  if (hash.startsWith("#")) e.preventDefault();
+  if (hash.startsWith("#")) event.preventDefault();
   if (menu.open) await close(menu);
   if (el.matches(".contact")) return open(request);
   if (hash.startsWith("#")) {
     if (location.hash !== hash) history.pushState(null, "", hash);
-    scrollEnabled = false;
-    setTimeout(() => {
-      const top = $(hash).getBoundingClientRect().top + scrollY;
-      if (lenis) lenis.scrollTo(top);
-      else window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
-      if (hash === "#main") {
-        $("main").tabIndex = -1;
-        $("main").focus({ preventScroll: true });
-      }
-    }, 50);
-    setTimeout(
-      () => (scrollEnabled = !document.querySelector("dialog[open]")),
-      100,
-    );
+    goTo(hash, reduce || event.detail === 0);
+    if (hash === "#main") $("main").focus({ preventScroll: true });
   }
 });
 
@@ -657,57 +521,6 @@ $("#copy").onclick = async () => {
       "Copy the selected text and paste it into your email app.";
   }
 };
-// Entrance animations
-const delay = (el, t) => el.style.setProperty("--d", t + "ms");
-all("[data-r]").forEach((el) => delay(el, el.dataset.r));
-all("footer .clip").forEach((el, i) => delay(el, i * 100));
-for (const h of all("#works h2,#live h2,#press h2")) {
-  h.innerHTML = "<span>" + h.textContent + "</span>";
-  h.classList.add("clip");
-  delay(h, 120);
-}
-let word = 0;
-for (const node of [$("#statement").firstChild, $(".muted").firstChild]) {
-  const frag = document.createDocumentFragment();
-  for (const w of node.textContent.trim().split(/\s+/)) {
-    const span = document.createElement("span");
-    span.className = "word";
-    span.textContent = w;
-    delay(span, 35 * word++);
-    frag.append(span, " ");
-  }
-  node.replaceWith(frag);
-}
-const io = new IntersectionObserver((entries) =>
-  entries.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.add("show");
-      io.unobserve(e.target);
-    }
-  }),
-);
-
-// Intro loader
-const start = performance.now();
-requestAnimationFrame(function intro(now) {
-  const t = reduce ? 1 : Math.min(1, (now - start) / 950),
-    v = Math.round(100 * (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2));
-  $("output").textContent = String(v).padStart(3, "0");
-  $(".progress b").style.width = v + "%";
-  if (t < 1) return requestAnimationFrame(intro);
-  $("#loader").classList.add("exit");
-  setTimeout(
-    () => {
-      $("#loader").remove();
-      ready = true;
-      lock(false);
-      const target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
-      all("[data-r],.clip,.word").forEach((el) => io.observe(el));
-    },
-    reduce ? 0 : 700,
-  );
-});
 
 // Cursor trail and cover image
 if (!reduce && matchMedia("(any-pointer: fine)").matches) {
@@ -789,7 +602,7 @@ if (!reduce && matchMedia("(any-pointer: fine)").matches) {
     resize();
     new ResizeObserver(resize).observe(canvas);
     addEventListener("pointermove", (e) => {
-      if (!ready || !scrollEnabled) return;
+      if (!scrollEnabled) return;
       const rect = canvas.getBoundingClientRect(),
         x = (e.clientX - rect.left) * dpr,
         y = (e.clientY - rect.top) * dpr;
