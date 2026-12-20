@@ -196,7 +196,7 @@ document.body.innerHTML = /* HTML */ `
       </div>
     </section>
   </dialog>
-  <dialog id="menu" aria-label="Main menu">
+  <dialog id="menu" aria-label="Main menu" data-lenis-prevent>
     <div class="shell spread">
       ${brand}
       <button class="chip close">${icons.close} Close</button>
@@ -325,6 +325,7 @@ for (const nav of all("nav"))
 // Render tracks locally. Load a single third-party player only after a click.
 const listen = $("#listen");
 function playRelease(record, track) {
+  stopFilm();
   const frame = document.createElement("iframe");
   const [title, start] = track ?? [record.title, 0];
   frame.title = track ? title + " on YouTube" : record.title + " on Bandcamp";
@@ -343,7 +344,7 @@ function playRelease(record, track) {
     ? band.bandcamp + "track/" + title.toLowerCase().replaceAll(" ", "-")
     : record.url;
   $("#media").replaceChildren(frame);
-  open(listen);
+  openDialog(listen);
 }
 listen.onclose = () => $("#media").replaceChildren();
 
@@ -392,11 +393,14 @@ selectAlbum(band.releases[0].id);
 
 // The selected film replaces its poster. Restore the previous one to stop playback.
 let activeFilm;
+function stopFilm() {
+  if (!activeFilm) return;
+  activeFilm.frame.replaceWith(activeFilm.button);
+  activeFilm = null;
+}
 for (const button of all("[data-film]")) {
   button.onclick = () => {
-    if (activeFilm) {
-      activeFilm.frame.replaceWith(activeFilm.button);
-    }
+    stopFilm();
     const video = band.videos[button.dataset.film];
     const frame = document.createElement("iframe");
     frame.title = video.title;
@@ -425,28 +429,31 @@ $("#dates").innerHTML = concerts
 addEventListener("keydown", () => root.classList.add("keyboard"), true);
 addEventListener("pointerdown", () => root.classList.remove("keyboard"), true);
 
-function open(dialog) {
+function openDialog(dialog) {
   lock(true);
   dialog.showModal();
   dialog.offsetWidth;
   dialog.classList.add("open");
 }
-async function close(dialog) {
-  if (!dialog.classList.contains("open")) return;
+async function closeDialog(dialog) {
   dialog.classList.remove("open");
   await Promise.allSettled(dialog.getAnimations().map((a) => a.finished));
+  if (!dialog.open) return;
   dialog.close();
   lock(false);
 }
 for (const dialog of [menu, request, listen]) {
   dialog.oncancel = (event) => {
     event.preventDefault();
-    close(dialog);
+    closeDialog(dialog);
   };
 }
 
 function goTo(hash, immediate = true) {
   const target = document.getElementById(hash.slice(1)) || $("#home");
+  // Keep the next Tab in the destination section after following an anchor.
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
   if (lenis) lenis.scrollTo(target, { immediate });
   else target.scrollIntoView({ behavior: immediate ? "instant" : "smooth" });
 }
@@ -457,22 +464,31 @@ if (location.hash) {
     if (location.hash === hash) goTo(hash);
   });
 }
-addEventListener("popstate", () => goTo(location.hash));
+addEventListener("popstate", async () => {
+  // Unlock scrolling before restoring the section from browser history.
+  const dialog = $("dialog[open]");
+  if (dialog) await closeDialog(dialog);
+  goTo(location.hash);
+});
 
 document.addEventListener("click", async (event) => {
   const el = event.target.closest("button,a");
-  if (event.target === request || event.target === listen) return close(event.target);
+  if (event.target === request || event.target === listen) {
+    return closeDialog(event.target);
+  }
   if (!el) return;
-  if (el.id === "toggle") return open(menu);
-  if (el.matches(".close")) return close(el.closest("dialog"));
+  if (el.id === "toggle") return openDialog(menu);
+  if (el.matches(".close")) return closeDialog(el.closest("dialog"));
   const hash = el.getAttribute("href") || "";
-  if (hash.startsWith("#")) event.preventDefault();
-  if (menu.open) await close(menu);
-  if (el.matches(".contact")) return open(request);
+  if (hash.startsWith("#")) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+  }
+  if (menu.open) await closeDialog(menu);
+  if (el.matches(".contact")) return openDialog(request);
   if (hash.startsWith("#")) {
     if (location.hash !== hash) history.pushState(null, "", hash);
     goTo(hash, reduce || event.detail === 0);
-    if (hash === "#main") $("main").focus({ preventScroll: true });
   }
 });
 
@@ -491,7 +507,11 @@ function draft() {
   return { subject, body };
 }
 const statusText = $("#status");
-form.oninput = () => {
+form.oninput = ({ target }) => {
+  if (target.required) {
+    const blank = target.value && !target.value.trim();
+    target.setCustomValidity(blank ? "Please enter more than spaces." : "");
+  }
   statusText.textContent = "";
   $("#manual").hidden = true;
 };
