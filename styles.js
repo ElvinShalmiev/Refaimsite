@@ -172,23 +172,15 @@ header .shell,
   padding: 1.25rem 4vw;
 }
 .brand {
-  text-transform: uppercase;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.052em;
+  min-height: 44px;
+  vertical-align: middle;
 }
 .seal {
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 50%;
-  overflow: hidden;
+  width: 2.6rem;
+  height: 2.6rem;
 }
-.seal img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.65);
-}
+.brand .wordmark { width: 7.5rem; }
+.wordmark { display: block; height: auto; }
 header nav.row {
   gap: clamp(1.5rem, 2.7vw, 3.5rem);
   font-size: 0.94rem;
@@ -286,12 +278,10 @@ canvas {
   color: var(--surface);
   padding-bottom: clamp(1.8rem, 5.5svh, 6rem);
 }
-h1 {
-  font:
-    700 min(15.5vw, 29svh)/0.9 Onest,
-    sans-serif;
-  letter-spacing: -0.052em;
-  padding-right: 0.052em;
+h1 .wordmark {
+  margin-inline: auto;
+  width: min(54vw, 100svh);
+  filter: drop-shadow(0 2px 8px #0006);
 }
 .tagline {
   opacity: 1;
@@ -1088,9 +1078,7 @@ form p {
   .shell {
     padding-inline: 1.25rem;
   }
-  .brand {
-    font-size: 1.2rem;
-  }
+  .brand .wordmark { width: min(27vw, 7rem); }
   .seal {
     width: 2.15rem;
     height: 2.15rem;
@@ -1111,9 +1099,7 @@ form p {
       var(--ink) calc(4rem + 74vw)
     );
   }
-  h1 {
-    font-size: 23vw;
-  }
+  h1 .wordmark { width: 82vw; }
   .bill {
     padding-bottom: 3rem;
   }

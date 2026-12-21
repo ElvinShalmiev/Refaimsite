@@ -33,8 +33,8 @@ const icons = {
   arrow: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
   close: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg>`,
 };
-const brand =
-  '<span class="brand"><span class="seal"><img src="emblem.webp" alt=""></span>Refaim</span>';
+const wordmark = `<img class="wordmark" src="refaim-${t("en", "he")}.svg" alt="${t("REFAIM", "רפאים")}">`;
+const brand = `<span class="brand"><img class="seal" src="refaim-symbol.svg" alt="">${wordmark}</span>`;
 // Render the page before attaching controls.
 document.body.innerHTML = /* HTML */ `
   <a href="#main" class="skip">${t("Skip to content", "דילוג לתוכן")}</a>
@@ -61,7 +61,7 @@ document.body.innerHTML = /* HTML */ `
         <img id="portrait" src="gallery/16.jpg" alt="${t("The four members of Refaim standing among sunlit trees", "ארבעת חברי רפאים בין העצים באור השמש")}" fetchpriority="high">
         <canvas aria-hidden="true"></canvas>
         <div class="bill">
-          <h1>REFAIM</h1>
+          <h1>${wordmark}</h1>
           <p class="tagline">${t("Between noise and mantra.", "בין רעש למנטרה.")}</p>
           <div class="actions row">
             <a class="pill light" href="#works">
