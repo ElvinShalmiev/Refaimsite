@@ -570,11 +570,16 @@ function stopFilm() {
 for (const button of all("[data-film]")) {
   const video = band.videos[button.dataset.film];
   const poster = button.querySelector("img");
-  const base = "https://i.ytimg.com/vi/" + video.youtube + "/";
-  const sizes = ["maxresdefault", "hqdefault", "mqdefault"];
+  // Sivuv's cover can be black. Use YouTube's mid-clip still first.
+  const frames = video.youtube === "9WK80OMeil8"
+    ? ["hq2", "hq1", "hq3", "hqdefault"]
+    : ["maxresdefault", "hqdefault", "mqdefault"];
+  const previews = frames.map(frame => `https://i.ytimg.com/vi/${video.youtube}/${frame}.jpg`);
+  previews.push(`https://img.youtube.com/vi/${video.youtube}/hq2.jpg`);
+
   function loadPoster() {
-    const size = sizes.shift();
-    if (size) poster.src = base + size + ".jpg";
+    const src = previews.shift();
+    if (src) poster.src = src;
     else {
       poster.hidden = true;
       button.classList.add("no-preview");
