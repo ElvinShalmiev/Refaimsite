@@ -302,18 +302,18 @@ i {
 .photo {
   overflow: hidden;
 
-  aspect-ratio: 1.06;
+  aspect-ratio: 1152 / 1066;
 }
 .photo img {
-  filter: grayscale(1) sepia(0.13);
   object-fit: cover;
   width: 100%;
   height: 100%;
-  object-position: 50% 66%;
+  object-position: 36% 50%;
 }
 .mantra,
 .sectionHead h2,
 #press h2,
+#gallery h2,
 footer h2 {
   letter-spacing: -0.052em;
   line-height: 1;
@@ -582,6 +582,64 @@ figcaption a {
   border-top: 1px solid #fff3;
   padding-block: 1.25rem;
   flex-wrap: wrap;
+}
+#gallery {
+  padding-block: clamp(3.75rem, 7vw, 6.5rem);
+  border-bottom: 1px solid var(--line);
+}
+#gallery .spread {
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: var(--ink);
+}
+#gallery span {
+  font-size: .875rem;
+  color: #625c52;
+}
+#photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.45rem, 1vw, 1rem);
+  margin-block: 2rem;
+}
+#photos:not(.expanded) button:nth-child(n+7) {
+  display: none;
+}
+#photos button {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--line);
+}
+#photos img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .25s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  #photos button:hover img { transform: scale(1.035); }
+}
+#expand { display: flex; margin: auto; }
+#viewer {
+  padding: 0 4vw;
+  font-size: .875rem;
+  color: var(--surface);
+}
+#viewer .spread { min-height: 3.75rem; }
+#viewer img {
+  width: 100%;
+  height: 0;
+  flex: 1;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+#viewer button { min-width: 44px; min-height: 44px; }
+#viewer svg { font-size: 1.4rem; }
+#previous svg { transform: rotate(180deg); }
+@media (max-width: 767px) {
+  #photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #gallery .spread { flex-direction: column; }
 }
 #press h2 {
   grid-column: 1 / -1;
@@ -913,19 +971,19 @@ form p {
     height: 2.15rem;
   }
   .stage {
-    min-height: calc(86vw + 15rem);
+    min-height: calc(70vw + 15rem);
   }
   #portrait,
   canvas {
-    height: 100vw;
-    top: 3rem;
+    height: 75vw;
+    top: 4rem;
   }
   .stage:after {
     background: linear-gradient(
-      var(--ink) 3rem,
-      transparent calc(3rem + 15vw),
+      var(--ink) 4rem,
+      transparent calc(4rem + 12vw),
       transparent 47vw,
-      var(--ink) calc(3rem + 99vw)
+      var(--ink) calc(4rem + 74vw)
     );
   }
   h1 {

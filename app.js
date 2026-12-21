@@ -22,7 +22,7 @@ document.body.innerHTML = /* HTML */ `
   <main id="main" tabindex="-1">
     <section id="home">
       <div class="stage">
-        <img id="portrait" src="refaim.webp" alt="The four members of Refaim outdoors at dusk" fetchpriority="high">
+        <img id="portrait" src="gallery/16.jpg" alt="The four members of Refaim standing among sunlit trees" fetchpriority="high">
         <canvas aria-hidden="true"></canvas>
         <div class="bill">
           <h1>REFAIM</h1>
@@ -40,9 +40,9 @@ document.body.innerHTML = /* HTML */ `
     <section class="shell" id="about">
       <div class="photo">
         <img
-          src="sivuv.webp"
+          src="gallery/22.jpg"
           loading="lazy"
-          alt="Refaim together outside a theatre"
+          alt="Refaim beneath a citrus tree"
         />
       </div>
       <div>
@@ -118,6 +118,14 @@ document.body.innerHTML = /* HTML */ `
         </div>
       </div>
     </section>
+    <section class="shell" id="gallery">
+      <div class="spread">
+        <h2>Gallery</h2>
+        <span>Photography by Daniel Bear</span>
+      </div>
+      <div id="photos"></div>
+      <button class="pill outline" id="expand" aria-controls="photos" aria-expanded="false"></button>
+    </section>
     <section id="press" class="shell">
       <h2>Press &amp; Radio</h2>
       ${[
@@ -179,6 +187,18 @@ document.body.innerHTML = /* HTML */ `
       </div>
     </div>
   </footer>
+  <dialog id="viewer" aria-label="Refaim photography by Daniel Bear" data-lenis-prevent>
+    <div class="spread">
+      <span aria-live="polite" id="position"></span>
+      <button class="close chip">${icons.close} Close</button>
+    </div>
+    <img alt="" />
+    <div class="spread">
+      <button id="previous" aria-label="Previous photo">${icons.arrow}</button>
+      <span>© Daniel Bear</span>
+      <button id="next" aria-label="Next photo">${icons.arrow}</button>
+    </div>
+  </dialog>
   <dialog id="listen" aria-labelledby="nowPlaying" data-lenis-prevent>
     <section>
       <div class="spread">
@@ -312,6 +332,7 @@ const links = [
   ["Music", "#works"],
   ["Live", "#live"],
   ["About", "#about"],
+  ["Gallery", "#gallery"],
   ["Press & Radio", "#press"],
   ["Contact", ""],
 ];
@@ -321,6 +342,60 @@ for (const nav of all("nav"))
       url ? `<a href="${url}">${label}</a>` : `<button class="contact">${label}</button>`,
     )
     .join("");
+
+// Photos in Daniel Bear’s collection order.
+const viewer = $("#viewer");
+const photo = $("#viewer img");
+const expand = $("#expand");
+const photos = Array.from({ length: 68 }, (_, i) => String(i + 1).padStart(2, "0"));
+let current = 0;
+
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length;
+  photo.src = "gallery/" + photos[current] + ".jpg";
+  photo.alt = "Refaim by Daniel Bear, photo " + (current + 1);
+  $("#position").textContent = photos[current] + " / " + photos.length;
+}
+for (const [index, id] of photos.entries()) {
+  const button = document.createElement("button");
+  button.setAttribute("aria-haspopup", "dialog");
+  button.innerHTML = `<img src="gallery/thumb-${id}.jpg" loading="lazy" alt="View Refaim photo ${id}">`;
+  button.onclick = () => {
+    showPhoto(index);
+    openDialog(viewer);
+  };
+  $("#photos").append(button);
+}
+expand.textContent = "View all " + photos.length + " photos";
+expand.onclick = () => {
+  const expanded = $("#photos").classList.toggle("expanded");
+  expand.setAttribute("aria-expanded", expanded);
+  expand.textContent = expanded ? "Show less" : "View all " + photos.length + " photos";
+  if (expanded) $("#photos button:nth-child(7)").focus({ preventScroll: true });
+  else goTo("#gallery");
+};
+$("#previous").onclick = () => showPhoto(current - 1);
+$("#next").onclick = () => showPhoto(current + 1);
+viewer.onkeydown = (event) => {
+  if (event.key === "ArrowLeft") showPhoto(current - 1);
+  if (event.key === "ArrowRight") showPhoto(current + 1);
+};
+viewer.onclick = (event) => {
+  if (event.target === viewer) closeDialog(viewer);
+};
+let swipeStart;
+photo.ontouchstart = (event) => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+};
+photo.ontouchend = (event) => {
+  if (!swipeStart) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - swipeStart.clientX;
+  if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - swipeStart.clientY))) {
+    showPhoto(current + (dx < 0 ? 1 : -1));
+  }
+  swipeStart = null;
+};
 
 // Render tracks locally. Load a single third-party player only after a click.
 const listen = $("#listen");
@@ -442,7 +517,7 @@ async function closeDialog(dialog) {
   dialog.close();
   lock(false);
 }
-for (const dialog of [menu, request, listen]) {
+for (const dialog of [menu, request, listen, viewer]) {
   dialog.oncancel = (event) => {
     event.preventDefault();
     closeDialog(dialog);
