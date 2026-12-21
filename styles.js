@@ -388,10 +388,70 @@ footer h2 {
   line-height: 1.5;
   font-weight: 500;
   letter-spacing: -0.01em;
-  margin-block: 1rem 2rem;
+  margin-block: 1rem .75rem;
 }
-.muted {
-  color: #746047;
+.sound {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 60ch;
+  color: #655b4d;
+  opacity: 1;
+}
+#details .sound {
+  margin: -.35rem 0 1.25rem;
+  font-size: .94rem;
+}
+#haiku {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-inline-start: 2px solid var(--accent);
+  margin-top: 2.25rem;
+  padding-inline-start: 1.2rem;
+}
+#haiku blockquote {
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  line-height: 1.4;
+  letter-spacing: -.015em;
+}
+#haiku figcaption {
+  padding: 0;
+  color: var(--accent);
+  font-size: .8rem;
+  text-align: end;
+}
+@media (max-width: 960px) {
+  #haiku { flex-direction: column; align-items: start; gap: .55rem; }
+}
+.discography {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-block: 1.75rem;
+}
+.discography a {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 44px;
+  font-weight: 500;
+}
+.discography img { border-radius: .18rem; }
+.discography small {
+  display: block;
+  color: var(--accent);
+  margin-bottom: .15rem;
+}
+.discography svg { transform: rotate(-45deg); }
+[dir="rtl"] .discography svg { transform: rotate(-135deg); }
+@media (hover: hover) and (pointer: fine) {
+  .discography a:hover { color: var(--accent); }
+}
+@media (max-width: 480px) {
+  .discography { gap: .9rem; justify-content: space-between; }
+  .discography a { font-size: .85rem; gap: .45rem; }
+  .discography img { width: 2.45rem; height: 2.45rem; }
 }
 .members {
   display: grid;

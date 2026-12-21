@@ -10,6 +10,12 @@ if (hebrew) {
     "האזינו לאלבומים של רפאים, צפו בהופעות ובקליפים וצרו קשר להזמנת הופעה.";
 }
 
+const hebrewNames = {
+  "Yuval Manor": "יובל מנור",
+  "Roni G": "רוני ג׳י",
+  "Elvin Shelly": "אלווין שלי",
+  "Tomer Ben": "תומר בן",
+};
 const hebrewRoles = {
   "Guitar & vocals": "גיטרה ושירה",
   "Drums & vocals": "תופים ושירה",
@@ -109,7 +115,16 @@ document.body.innerHTML = /* HTML */ `
         </div>
       </div>
       <div class="record">
-        <div class="sleeve"><img id="cover" loading="lazy" alt="" /></div>
+        <div class="artwork">
+          <div class="sleeve"><img id="cover" loading="lazy" alt="" /></div>
+          <figure id="haiku">
+            <blockquote>${t(
+              "This dewdrop world –<br>is a dewdrop world,<br>and yet…",
+              "עולם הטל<br>אכן עולם הטל<br>ובכל זאת."
+            )}</blockquote>
+            <figcaption>${t("Kobayashi Issa", "קוביאשי איסה")}</figcaption>
+          </figure>
+        </div>
         <div class="player">
           <div id="details" aria-live="polite"></div>
           <div id="tracks"></div>
@@ -132,17 +147,31 @@ document.body.innerHTML = /* HTML */ `
         <span class="eye">${t("Psychedelic rock · South Tel Aviv · רפאים", "רוק פסיכדלי · דרום תל אביב")}</span>
         <h2>${t("About", "על הלהקה")}</h2>
         <p id="statement">
-          ${t("Refaim formed in South Tel Aviv in 2022.", "רפאים קמה בדרום תל אביב ב־2022.")}
-          <span class="muted">${t(
-            "The four musicians weave Mediterranean rhythms and the winding melodies of Indian ragas into the steady pulse of krautrock.",
-            "ארבעת חברי הלהקה שוזרים מקצבים ים־תיכוניים ומנגינות מתפתלות של ראגות הודיות על רקע הפעימה הקבועה של הקראוטרוק."
-          )}</span>
+          ${t(
+            "Between noise and mantra, Refaim draw on dreams, nature and an animistic sense of the world. On stage, the four musicians turn those influences into a shared ritual.",
+            "בחלל שבין רעש ומנטרה טמונה ההוויה המוזיקלית של רפאים. ארבעת חברי הלהקה שואבים השראה מחלומות, מהטבע ומהתודעה האנימיסטית והופכים את ההופעה לטקס משותף."
+          )}
         </p>
+        <p class="sound">
+          ${t(
+            "Voices chant over Mediterranean rhythms. Indian ragas and free-flowing jazz meet the steady pulse of krautrock. Across two European tours and festival stages back home, Refaim have shaped a live show that feels at once contemporary and ancient, wrapped in smoke and light.",
+            "שירי ערש ומזמורי תפילה פוגשים מקצבים וסולמות ים־תיכוניים, ראגות הודיות, ג׳אז ורוקנרול חזרתי. בשני סיבובי הופעות באירופה ועל במות הפסטיבלים בארץ התגבש המופע של רפאים, שנע בין סאונד עכשווי לטקס עתיק אפוף עשן ואור."
+          )}
+        </p>
+        <div class="discography" role="group" aria-label="${t("Releases", "אלבומים")}">
+          ${band.releases.map(({ id, title, label }) => `
+            <a href="#works" data-release="${id}">
+              <img src="${id}.webp" loading="lazy" alt="" width="48" height="48">
+              <span><small>${label.slice(-4)}</small><bdi>${title}</bdi></span>
+              ${icons.arrow}
+            </a>
+          `).join("")}
+        </div>
         <div class="members" id="services">
           ${band.players
             .map(
               ([name, role]) =>
-                `<div><strong>${name}</strong><p>${t(role, hebrewRoles[role])}</p></div>`,
+                `<div><strong>${t(name, hebrewNames[name] ?? name)}</strong><p>${t(role, hebrewRoles[role])}</p></div>`,
             )
             .join("")}
         </div>
@@ -435,6 +464,16 @@ photo.ontouchend = (event) => {
 
 // Render tracks locally. Load a single third-party player only after a click.
 const listen = $("#listen");
+const linerNotes = {
+  "olam-ha-tal": t(
+    "Released in October 2026, this four-track EP takes its name from a haiku by Japanese poet Kobayashi Issa about the fleeting nature of life.",
+    "״עולם הטל״, מיני־אלבום בן ארבעה קטעים, יצא באוקטובר 2026. שמו לקוח משיר הייקו על ארעיות הקיום מאת המשורר היפני קוביאשי איסה."
+  ),
+  heut: t(
+    "Heut takes its title from the Hebrew word for being. The Greek label Sound Effect Records released Refaim’s debut album in 2025.",
+    "״היות״, אלבום הבכורה של רפאים, יצא ב־2025 בלייבל היווני Sound Effect Records."
+  ),
+};
 function playRelease(record, track) {
   stopFilm();
   const frame = document.createElement("iframe");
@@ -481,10 +520,12 @@ function selectAlbum(id) {
   all("[data-album]").forEach((button) =>
     button.setAttribute("aria-pressed", button.dataset.album === id),
   );
+  $("#haiku").hidden = id !== "olam-ha-tal";
   $("#cover").src = id + ".webp";
   $("#cover").alt = t(record.title + " cover artwork", "עטיפת האלבום " + record.title);
   $("#details").innerHTML =
-    `<small>${t(record.label, record.label.replace("EP", "מיני־אלבום").replace("LP", "אלבום"))} · ${record.tracks.length} ${t("tracks","קטעים")}</small><h3>${record.title}</h3>`;
+    `<small>${t(record.label, record.label.replace("EP", "מיני־אלבום").replace("LP", "אלבום"))} · ${record.tracks.length} ${t("tracks","קטעים")}</small><h3>${record.title}</h3>
+     <p class="sound">${linerNotes[id]}</p>`;
   $("#tracks").replaceChildren(
     ...record.tracks.map((track, index) => trackButton(record, track, index)),
   );
@@ -620,6 +661,7 @@ document.addEventListener("click", async (event) => {
   if (menu.open) await closeDialog(menu);
   if (el.matches(".contact")) return openDialog(request);
   if (hash.startsWith("#")) {
+    if (el.dataset.release) selectAlbum(el.dataset.release);
     if (location.hash !== hash) history.pushState(null, "", hash);
     goTo(hash, hash === "#home" || reduce || event.detail === 0);
   }
