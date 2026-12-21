@@ -1005,6 +1005,53 @@ form p {
 .box a {
   text-decoration: underline;
 }
+/* Local press kit downloads */
+.booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: none;
+}
+.epk {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .92rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.epk svg { font-size: 1.2em; }
+.epk bdi {
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  padding: .12rem .32rem;
+  font-size: .68rem;
+  letter-spacing: .04em;
+}
+.booking-actions .epk { color: var(--gold); }
+#about .epk {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+#about .epk bdi { margin-inline-start: auto; }
+.box a.epk { text-decoration: none; }
+.box h2:has(+ .epk) { margin-bottom: .25rem; }
+.box .epk + label { margin-top: .5rem; }
+@media (hover: hover) {
+  .epk:hover span { text-decoration: underline; text-underline-offset: .22em; }
+}
+@media (max-width: 600px), (min-width: 1024px) and (max-width: 1320px) {
+  .booking-actions { flex-direction: column; gap: .3rem; }
+  footer .booking-actions { align-items: start; }
+  #live .sectionHead { gap: .5rem; align-items: baseline; }
+}
+@media (max-width: 375px) {
+  #live .sectionHead h2 { font-size: 2rem; }
+  .booking-actions .epk { font-size: .83rem; }
+}
 /* Pointer feedback */
 .pill,
 .chip,

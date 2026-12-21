@@ -35,6 +35,15 @@ const icons = {
 };
 const wordmark = `<img class="wordmark" src="refaim-${t("en", "he")}.svg" alt="${t("REFAIM", "רפאים")}">`;
 const brand = `<span class="brand"><img class="seal" src="refaim-symbol.svg" alt="">${wordmark}</span>`;
+const epkFile = t("REFAIM-EPK-EN.pdf", "REFAIM-EPK-HE.pdf");
+const epkLink = `<a class="epk" href="${epkFile}" download="${epkFile}" type="application/pdf">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+  </svg>
+  <span>${t("Download EPK", "הורדת תיק עיתונות")}</span>
+  <bdi>PDF</bdi>
+</a>`;
+
 // Render the page before attaching controls.
 document.body.innerHTML = /* HTML */ `
   <a href="#main" class="skip">${t("Skip to content", "דילוג לתוכן")}</a>
@@ -77,9 +86,12 @@ document.body.innerHTML = /* HTML */ `
       <div class="shell">
         <div class="sectionHead spread">
           <h2>${t("Live", "הופעות")}</h2>
-          <button class="contact pill light">
-            ${t("Book a show", "להזמנת הופעה")} <i>${icons.external}</i>
-          </button>
+          <div class="booking-actions">
+            <button class="contact pill light">
+              ${t("Book a show", "להזמנת הופעה")} <i>${icons.external}</i>
+            </button>
+            ${epkLink}
+          </div>
         </div>
         <div id="dates"></div>
         <div class="films">
@@ -175,6 +187,7 @@ document.body.innerHTML = /* HTML */ `
             )
             .join("")}
         </div>
+        ${epkLink}
       </div>
     </section>
     <section class="shell" id="gallery">
@@ -228,10 +241,13 @@ document.body.innerHTML = /* HTML */ `
     <div class="shell">
       <div class="spread cta">
         <h2>${t("Bring Refaim to your stage.", "רפאים על הבמה שלכם")}</h2>
-        <button class="pill light contact">
-          ${t("Booking inquiry", "הזמנת הופעה")}
-          <i>${icons.external}</i>
-        </button>
+        <div class="booking-actions">
+          <button class="pill light contact">
+            ${t("Booking inquiry", "הזמנת הופעה")}
+            <i>${icons.external}</i>
+          </button>
+          ${epkLink}
+        </div>
       </div>
       <div class="legal spread">
         <span>© 2026 Refaim</span>
@@ -287,6 +303,7 @@ document.body.innerHTML = /* HTML */ `
       <form>
         <div class="eye">${t("Booking inquiry", "הזמנת הופעה")}</div>
         <h2>${t("Tell us about your show.", "ספרו לנו על האירוע")}</h2>
+        ${epkLink}
         <label>
           ${t("Name", "שם")}
           <input
