@@ -173,6 +173,34 @@ header nav > *,
   display: none;
 }
 
+/* Floating record, visible once the hero has scrolled away. */
+#toTop {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--gold) 44%, transparent 46%),
+    repeating-radial-gradient(circle, #191817 0 2px, #393631 2px 3px);
+  box-shadow: 0 3px 12px #0004;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+#toTop svg {
+  transform: rotate(-90deg);
+  transition: transform .18s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  #toTop:hover svg { transform: translateY(-2px) rotate(-90deg); }
+}
+footer .legal { padding-right: 3.5rem; }
+
 /* Portrait and wordmark */
 .stage {
   isolation: isolate;
@@ -233,11 +261,10 @@ h1 {
   letter-spacing: -0.052em;
   padding-right: 0.052em;
 }
-.location {
+.tagline {
   opacity: 1;
-  font-size: 0.875rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  letter-spacing: .025em;
   margin: 1.2rem 0 1.75rem;
 }
 .actions {
@@ -310,7 +337,7 @@ i {
   height: 100%;
   object-position: 36% 50%;
 }
-.mantra,
+#about h2,
 .sectionHead h2,
 #press h2,
 #gallery h2,
@@ -320,7 +347,7 @@ footer h2 {
   font-size: clamp(2.4rem, 4.5vw, 4.8rem);
   font-weight: 600;
 }
-.mantra {
+#about h2 {
   margin-top: 1rem;
 }
 #statement {
@@ -347,7 +374,7 @@ footer h2 {
 .members p {
   margin-top: 0.2rem;
 }
-#works {
+#about {
   border-top: 1px solid var(--line);
 }
 .sectionHead {
@@ -544,12 +571,15 @@ footer {
   border: 0;
   object-fit: cover;
 }
+.screen .no-preview {
+  background: radial-gradient(circle, #423b2d, var(--ink) 65%);
+  border: 1px solid #ffffff26;
+}
 .screen button:focus-visible {
   outline-offset: -5px;
 }
 .screen img {
   transition: transform 0.25s var(--ease);
-  filter: sepia(0.26);
 }
 .play {
   width: clamp(48px, 5rem, 90px);
@@ -584,6 +614,7 @@ figcaption a {
   flex-wrap: wrap;
 }
 #gallery {
+  border-top: 1px solid var(--line);
   padding-block: clamp(3.75rem, 7vw, 6.5rem);
   border-bottom: 1px solid var(--line);
 }
@@ -992,9 +1023,7 @@ form p {
   .bill {
     padding-bottom: 3rem;
   }
-  .location {
-    font-size: 0.72rem;
-    letter-spacing: 0.085em;
+  .tagline {
     margin: 1rem 0 1.65rem;
   }
   .actions {

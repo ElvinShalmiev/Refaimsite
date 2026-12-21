@@ -19,6 +19,9 @@ document.body.innerHTML = /* HTML */ `
       </button>
     </div>
   </header>
+  <a id="toTop" href="#home" aria-label="Back to top" title="Back to top" hidden>
+    ${icons.arrow}
+  </a>
   <main id="main" tabindex="-1">
     <section id="home">
       <div class="stage">
@@ -26,7 +29,7 @@ document.body.innerHTML = /* HTML */ `
         <canvas aria-hidden="true"></canvas>
         <div class="bill">
           <h1>REFAIM</h1>
-          <p class="location">Psychedelic rock · South Tel Aviv</p>
+          <p class="tagline">Between noise and mantra.</p>
           <div class="actions row">
             <a class="pill light" href="#works">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
@@ -37,29 +40,30 @@ document.body.innerHTML = /* HTML */ `
         </div>
       </div>
     </section>
-    <section class="shell" id="about">
-      <div class="photo">
-        <img
-          src="gallery/22.jpg"
-          loading="lazy"
-          alt="Refaim beneath a citrus tree"
-        />
-      </div>
-      <div>
-        <span class="eye">The band · רפאים</span>
-        <h2 class="mantra">Between noise<br>and mantra.</h2>
-        <p id="statement">
-          Refaim began in South Tel Aviv in 2022. Four musicians bring together
-          <span class="muted"
-            >the steady pulse of krautrock, Mediterranean rhythms and the
-            winding melodies of Indian ragas.</span
-          >
-        </p>
-        <div class="members" id="services">
-          ${band.players
+    <section id="live">
+      <div class="shell">
+        <div class="sectionHead spread">
+          <h2>Live</h2>
+          <button class="contact pill light">
+            Book a show <i>${icons.external}</i>
+          </button>
+        </div>
+        <div id="dates"></div>
+        <div class="films">
+          ${band.videos
             .map(
-              ([name, role]) =>
-                `<div><strong>${name}</strong><p>${role}</p></div>`,
+              ({ label, title, youtube }, i) => `
+       <figure>
+         <div class="screen">
+           <button data-film="${i}" aria-label="Watch ${title} on this page">
+             <img loading="lazy" alt="">
+             <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></span>
+           </button>
+         </div>
+         <figcaption class="spread"><span>${title} <small>${label}</small></span>
+           <a href="https://www.youtube.com/watch?v=${youtube}" aria-label="Open ${title} on YouTube">YouTube ${icons.external}</a>
+         </figcaption>
+       </figure>`,
             )
             .join("")}
         </div>
@@ -89,30 +93,29 @@ document.body.innerHTML = /* HTML */ `
         </div>
       </div>
     </section>
-    <section id="live">
-      <div class="shell">
-        <div class="sectionHead spread">
-          <h2>Live</h2>
-          <button class="contact pill light">
-            Book a show <i>${icons.external}</i>
-          </button>
-        </div>
-        <div id="dates"></div>
-        <div class="films">
-          ${band.videos
+    <section class="shell" id="about">
+      <div class="photo">
+        <img
+          src="gallery/22.jpg"
+          loading="lazy"
+          alt="Refaim beneath a citrus tree"
+        />
+      </div>
+      <div>
+        <span class="eye">Psychedelic rock · South Tel Aviv · רפאים</span>
+        <h2>About</h2>
+        <p id="statement">
+          Refaim began in South Tel Aviv in 2022. Four musicians bring together
+          <span class="muted"
+            >the steady pulse of krautrock, Mediterranean rhythms and the
+            winding melodies of Indian ragas.</span
+          >
+        </p>
+        <div class="members" id="services">
+          ${band.players
             .map(
-              ({ label, title, poster, youtube }, i) => `
-       <figure>
-         <div class="screen">
-           <button data-film="${i}" aria-label="Watch ${title} on this page">
-             <img loading="lazy" src="${poster}" alt="">
-             <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></span>
-           </button>
-         </div>
-         <figcaption class="spread"><span>${title} <small>${label}</small></span>
-           <a href="https://www.youtube.com/watch?v=${youtube}" aria-label="Open ${title} on YouTube">YouTube ${icons.external}</a>
-         </figcaption>
-       </figure>`,
+              ([name, role]) =>
+                `<div><strong>${name}</strong><p>${role}</p></div>`,
             )
             .join("")}
         </div>
@@ -183,7 +186,6 @@ document.body.innerHTML = /* HTML */ `
           <a href="${band.links}">Streaming platforms</a>
           <a href="mailto:${band.email}">${band.email}</a>
         </div>
-        <a href="#home">Back to top ↑</a>
       </div>
     </div>
   </footer>
@@ -329,8 +331,8 @@ const menu = $("#menu"),
 // Navigation and band content
 const links = [
   ["Home", "#home"],
-  ["Music", "#works"],
   ["Live", "#live"],
+  ["Music", "#works"],
   ["About", "#about"],
   ["Gallery", "#gallery"],
   ["Press & Radio", "#press"],
@@ -474,14 +476,31 @@ function stopFilm() {
   activeFilm = null;
 }
 for (const button of all("[data-film]")) {
+  const video = band.videos[button.dataset.film];
+  const poster = button.querySelector("img");
+  const base = "https://i.ytimg.com/vi/" + video.youtube + "/";
+  const sizes = ["maxresdefault", "hqdefault", "mqdefault"];
+  function loadPoster() {
+    const size = sizes.shift();
+    if (size) poster.src = base + size + ".jpg";
+    else {
+      poster.hidden = true;
+      button.classList.add("no-preview");
+    }
+  }
+  poster.onerror = loadPoster;
+  poster.onload = () => {
+    if (poster.naturalWidth <= 120) loadPoster();
+  };
+  loadPoster();
+
   button.onclick = () => {
     stopFilm();
-    const video = band.videos[button.dataset.film];
     const frame = document.createElement("iframe");
     frame.title = video.title;
     frame.src =
-      "https://www.youtube-nocookie.com/embed/" + video.youtube + "?rel=0";
-    frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+      "https://www.youtube-nocookie.com/embed/" + video.youtube + "?rel=0&playsinline=1&autoplay=1";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     button.replaceWith(frame);
     frame.focus();
@@ -524,6 +543,11 @@ for (const dialog of [menu, request, listen, viewer]) {
   };
 }
 
+const toTop = $("#toTop");
+new IntersectionObserver(([entry]) => {
+  toTop.hidden = entry.isIntersecting;
+}).observe($("#home"));
+
 function goTo(hash, immediate = true) {
   const target = document.getElementById(hash.slice(1)) || $("#home");
   // Keep the next Tab in the destination section after following an anchor.
@@ -563,7 +587,7 @@ document.addEventListener("click", async (event) => {
   if (el.matches(".contact")) return openDialog(request);
   if (hash.startsWith("#")) {
     if (location.hash !== hash) history.pushState(null, "", hash);
-    goTo(hash, reduce || event.detail === 0);
+    goTo(hash, hash === "#home" || reduce || event.detail === 0);
   }
 });
 

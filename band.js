@@ -56,19 +56,16 @@ const band = {
       title: "Tchusha (Live at Rehem)",
       label: "Live session",
       youtube: "y5NXs6S0v8s",
-      poster: "live.webp",
     },
     {
       title: "Sivuv",
       label: "Official video",
       youtube: "9WK80OMeil8",
-      poster: "sivuv.webp",
     },
     {
       title: "Iboga",
       label: "Official video",
       youtube: "gYy49ivNc_c",
-      poster: "portrait.webp",
     },
   ],
   shows: [
