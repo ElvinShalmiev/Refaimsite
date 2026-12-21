@@ -30,7 +30,7 @@ stylesheet.textContent = /* CSS */ `
 }
 body {
   font:
-    400 1rem Onest,
+    400 1rem Onest, Heebo,
     sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -127,6 +127,38 @@ p {
   opacity: 0.7;
 }
 
+/* Language switch and Hebrew typesetting */
+#language {
+  min-width: 4.5rem;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding-inline: .85rem;
+  font-size: .9rem;
+  font-weight: 500;
+}
+#language::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  border: 1px solid #fff8;
+  border-radius: 2rem;
+  background: #15141233;
+  z-index: -1;
+}
+@media (hover: hover) {
+  #language:hover::before { border-color: currentColor; }
+}
+:lang(he):is(h2, .eye, .chip, small, label, .tagline, #menu nav > *, #statement) {
+  letter-spacing: normal !important;
+}
+html[dir="rtl"] :is(h2, #menu nav > *) { line-height: 1.15; }
+html[dir="rtl"] #statement { line-height: 1.6; }
+html[dir="rtl"] .watch svg { transform: rotate(135deg); }
+html[dir="rtl"] #toTop { right: auto; left: max(1rem, env(safe-area-inset-left)); }
+html[dir="rtl"] footer .legal { padding: 2rem 0 0 3.5rem; }
+#tracks button span:last-child, a[href^="mailto:"], .legal > span { direction: ltr; unicode-bidi: isolate; }
 /* Navigation */
 header {
   position: absolute;
@@ -353,7 +385,7 @@ footer h2 {
 #statement {
   font-size: 1.25rem;
   opacity: 1;
-  line-height: 1.35;
+  line-height: 1.5;
   font-weight: 500;
   letter-spacing: -0.01em;
   margin-block: 1rem 2rem;
@@ -449,7 +481,7 @@ footer h2 {
   grid-template-columns: auto 1fr auto;
   gap: 0.85rem;
   align-items: center;
-  text-align: left;
+  text-align: start;
   min-height: 48px;
   border-top: 1px solid var(--line);
   padding: 0.65rem 0.15rem;
@@ -600,7 +632,7 @@ figcaption {
   font-size: 1.3rem;
 }
 figcaption small {
-  margin-left: 0.7rem;
+  margin-inline-start: 0.7rem;
 }
 figcaption a {
   font-size: 0.875rem;
@@ -849,7 +881,7 @@ dialog::backdrop {
   flex: 1;
 }
 #menu nav > * {
-  text-align: left;
+  text-align: start;
   font-size: min(3.5rem, 9vw, 8vh);
   letter-spacing: -0.04em;
   font-weight: 600;
@@ -882,7 +914,7 @@ dialog.open .box,
 }
 .box > button {
   position: absolute;
-  right: 1rem;
+  inset-inline-end: 1rem;
   top: 1rem;
 }
 .box .close i {
@@ -902,7 +934,7 @@ input,
 textarea {
   display: block;
   font:
-    400 0.875rem Onest,
+    400 0.875rem Onest, Heebo,
     sans-serif;
   width: 100%;
   padding: 0.75rem 1rem;
@@ -980,13 +1012,15 @@ form p {
     width: 100%;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 960px) {
   header nav.row {
     display: none;
   }
   #toggle {
     display: inline-flex;
   }
+}
+@media (max-width: 767px) {
   header .shell,
   #menu .spread {
     padding: 1rem 1.25rem;
@@ -1056,6 +1090,15 @@ form p {
     font-size: 16px;
   }
 }
+@media (min-width: 961px) and (max-width: 1050px) {
+  header nav.row { gap: 1.5vw; font-size: .875rem; }
+  header .shell { padding-inline: 2vw; }
+}
+@media (max-width: 400px) {
+  header .tools { gap: .45rem; }
+  header .shell { gap: .375rem; padding-inline: 1rem; }
+}
+
 .keyboard * {
   transition: none !important;
 }

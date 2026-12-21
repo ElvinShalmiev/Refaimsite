@@ -1,4 +1,26 @@
 "use strict";
+// A language-specific URL keeps English as the default and allows sharing Hebrew links.
+const hebrew = new URLSearchParams(location.search).get("lang") === "he";
+const t = (en, he) => hebrew ? he : en;
+document.documentElement.lang = t("en", "he");
+document.documentElement.dir = t("ltr", "rtl");
+if (hebrew) {
+  document.title = "רפאים — רוק פסיכדלי מדרום תל אביב";
+  document.querySelector('meta[name="description"]').content =
+    "האזינו לאלבומים של רפאים, צפו בהופעות ובקליפים וצרו קשר להזמנת הופעה.";
+}
+
+const hebrewRoles = {
+  "Guitar & vocals": "גיטרה ושירה",
+  "Drums & vocals": "תופים ושירה",
+  Bass: "בס",
+  Guitar: "גיטרה",
+};
+function pressDate(date) {
+  if (!hebrew) return date;
+  const months = { Mar: "מרץ", Apr: "אפריל", Jun: "יוני", Oct: "אוקטובר", Nov: "נובמבר" };
+  return date.replace(/[A-Za-z]+/, month => months[month] || month);
+}
 const icons = {
   menu: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
   external: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>`,
@@ -9,33 +31,38 @@ const brand =
   '<span class="brand"><span class="seal"><img src="emblem.webp" alt=""></span>Refaim</span>';
 // Render the page before attaching controls.
 document.body.innerHTML = /* HTML */ `
-  <a href="#main" class="skip">Skip to content</a>
+  <a href="#main" class="skip">${t("Skip to content", "דילוג לתוכן")}</a>
   <header>
     <div class="shell spread">
-      <a href="#home" aria-label="Refaim home">${brand}</a>
-      <nav class="row" aria-label="Main"></nav>
-      <button class="chip" id="toggle" aria-haspopup="dialog">
-        Menu ${icons.menu}
-      </button>
+      <a href="#home" aria-label="${t("Refaim home", "רפאים – דף הבית")}">${brand}</a>
+      <nav class="row" aria-label="${t("Main", "ניווט ראשי")}"></nav>
+      <div class="row tools">
+        <a id="language" lang="${t("he", "en")}" href="${t("?lang=he","?lang=en")}" hreflang="${t("he", "en")}">
+          ${t("עברית", "English")}
+        </a>
+        <button class="chip" id="toggle" aria-haspopup="dialog">
+          ${t("Menu", "תפריט")} ${icons.menu}
+        </button>
+      </div>
     </div>
   </header>
-  <a id="toTop" href="#home" aria-label="Back to top" title="Back to top" hidden>
+  <a id="toTop" href="#home" aria-label="${t("Back to top", "חזרה לראש העמוד")}" title="${t("Back to top", "חזרה לראש העמוד")}" hidden>
     ${icons.arrow}
   </a>
   <main id="main" tabindex="-1">
     <section id="home">
       <div class="stage">
-        <img id="portrait" src="gallery/16.jpg" alt="The four members of Refaim standing among sunlit trees" fetchpriority="high">
+        <img id="portrait" src="gallery/16.jpg" alt="${t("The four members of Refaim standing among sunlit trees", "ארבעת חברי רפאים בין העצים באור השמש")}" fetchpriority="high">
         <canvas aria-hidden="true"></canvas>
         <div class="bill">
           <h1>REFAIM</h1>
-          <p class="tagline">Between noise and mantra.</p>
+          <p class="tagline">${t("Between noise and mantra.", "בין רעש למנטרה.")}</p>
           <div class="actions row">
             <a class="pill light" href="#works">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
-              Listen now
+              ${t("Listen now", "להאזנה")}
             </a>
-            <a class="watch row" href="#live">Watch live ${icons.arrow}</a>
+            <a class="watch row" href="#live">${t("Watch live", "לצפייה בהופעה")} ${icons.arrow}</a>
           </div>
         </div>
       </div>
@@ -43,9 +70,9 @@ document.body.innerHTML = /* HTML */ `
     <section id="live">
       <div class="shell">
         <div class="sectionHead spread">
-          <h2>Live</h2>
+          <h2>${t("Live", "הופעות")}</h2>
           <button class="contact pill light">
-            Book a show <i>${icons.external}</i>
+            ${t("Book a show", "להזמנת הופעה")} <i>${icons.external}</i>
           </button>
         </div>
         <div id="dates"></div>
@@ -55,13 +82,13 @@ document.body.innerHTML = /* HTML */ `
               ({ label, title, youtube }, i) => `
        <figure>
          <div class="screen">
-           <button data-film="${i}" aria-label="Watch ${title} on this page">
+           <button data-film="${i}" aria-label="${t("Watch " + title + " on this page", "צפייה כאן ב־" + title)}">
              <img loading="lazy" alt="">
              <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg></span>
            </button>
          </div>
-         <figcaption class="spread"><span>${title} <small>${label}</small></span>
-           <a href="https://www.youtube.com/watch?v=${youtube}" aria-label="Open ${title} on YouTube">YouTube ${icons.external}</a>
+         <figcaption class="spread"><span><bdi>${t(title, i === 0 ? "תחושה (לייב ברחם)" : title)}</bdi> <small>${t(label, i === 0 ? "ביצוע חי" : "קליפ רשמי")}</small></span>
+           <a href="https://www.youtube.com/watch?v=${youtube}" aria-label="${t("Open " + title + " on YouTube", "צפייה ב־YouTube · " + title)}">YouTube ${icons.external}</a>
          </figcaption>
        </figure>`,
             )
@@ -71,8 +98,8 @@ document.body.innerHTML = /* HTML */ `
     </section>
     <section class="shell" id="works">
       <div class="sectionHead spread">
-        <h2>Music</h2>
-        <div class="toggle row" role="group" aria-label="Choose a release">
+        <h2>${t("Music", "מוזיקה")}</h2>
+        <div class="toggle row" role="group" aria-label="${t("Choose a release", "בחירת אלבום")}">
           ${band.releases
             .map(
               (record) =>
@@ -87,7 +114,7 @@ document.body.innerHTML = /* HTML */ `
           <div id="details" aria-live="polite"></div>
           <div id="tracks"></div>
           <button id="openBandcamp" aria-haspopup="dialog">
-            Use Bandcamp player
+            ${t("Use Bandcamp player", "פתיחה בנגן Bandcamp")}
           </button>
           <div id="streaming" class="row"></div>
         </div>
@@ -98,24 +125,24 @@ document.body.innerHTML = /* HTML */ `
         <img
           src="gallery/22.jpg"
           loading="lazy"
-          alt="Refaim beneath a citrus tree"
+          alt="${t("Refaim beneath a citrus tree", "חברי רפאים מתחת לעץ הדר")}"
         />
       </div>
       <div>
-        <span class="eye">Psychedelic rock · South Tel Aviv · רפאים</span>
-        <h2>About</h2>
+        <span class="eye">${t("Psychedelic rock · South Tel Aviv · רפאים", "רוק פסיכדלי · דרום תל אביב")}</span>
+        <h2>${t("About", "על הלהקה")}</h2>
         <p id="statement">
-          Refaim began in South Tel Aviv in 2022. Four musicians bring together
-          <span class="muted"
-            >the steady pulse of krautrock, Mediterranean rhythms and the
-            winding melodies of Indian ragas.</span
-          >
+          ${t("Refaim formed in South Tel Aviv in 2022.", "רפאים קמה בדרום תל אביב ב־2022.")}
+          <span class="muted">${t(
+            "The four musicians weave Mediterranean rhythms and the winding melodies of Indian ragas into the steady pulse of krautrock.",
+            "ארבעת חברי הלהקה שוזרים מקצבים ים־תיכוניים ומנגינות מתפתלות של ראגות הודיות על רקע הפעימה הקבועה של הקראוטרוק."
+          )}</span>
         </p>
         <div class="members" id="services">
           ${band.players
             .map(
               ([name, role]) =>
-                `<div><strong>${name}</strong><p>${role}</p></div>`,
+                `<div><strong>${name}</strong><p>${t(role, hebrewRoles[role])}</p></div>`,
             )
             .join("")}
         </div>
@@ -123,31 +150,31 @@ document.body.innerHTML = /* HTML */ `
     </section>
     <section class="shell" id="gallery">
       <div class="spread">
-        <h2>Gallery</h2>
-        <span>Photography by Daniel Bear</span>
+        <h2>${t("Gallery", "גלריה")}</h2>
+        <span>${t("Photography by Daniel Bear", "צילום · Daniel Bear")}</span>
       </div>
       <div id="photos"></div>
       <button class="pill outline" id="expand" aria-controls="photos" aria-expanded="false"></button>
     </section>
     <section id="press" class="shell">
-      <h2>Press &amp; Radio</h2>
+      <h2>${t("Press &amp; Radio", "עיתונות ורדיו")}</h2>
       ${[
         {
-          heading: "Articles",
+          heading: t("Articles", "כתבות"),
           items: [
-            ["Olam Ha Tal EP stream", "Prog Rock Journal", "29 Nov 2026", "https://progrockjournal.com/news-refaim-unveil-official-full-stream-for-new-four-track-ep-olam-ha-tal/"],
+            [t("Olam Ha Tal EP stream", "האזנה למיני־אלבום עולם הטל"), "Prog Rock Journal", "29 Nov 2026", "https://progrockjournal.com/news-refaim-unveil-official-full-stream-for-new-four-track-ep-olam-ha-tal/"],
             ["Slice of Gathering &amp; Iboga", "Izraelinfo", "12 Jun 2026", "https://izraelinfo.com/2026/06/12/heti-klipzur-izraeli-koncertajanlo-meridiano-asaf-avidan-ipo/"],
-            ["Live in Munich", "Kulturforum", "14 Nov 2025", "https://gerhardemmerkunst.wordpress.com/2025/11/14/refaim-schmierestehen-stattpark-olga-munchen-2025-11-13/"],
-            ["Sivuv premiere &amp; debut album Heut", "It’s Psychedelic Baby Magazine", "Apr 2025", "https://www.psychedelicbabymag.com/2025/04/sivuv-by-refaim-new-album-heut.html"],
+            [t("Live in Munich", "הופעה במינכן"), "Kulturforum", "14 Nov 2025", "https://gerhardemmerkunst.wordpress.com/2025/11/14/refaim-schmierestehen-stattpark-olga-munchen-2025-11-13/"],
+            [t("Sivuv premiere &amp; debut album Heut", "בכורה לקליפ סיבוב ואלבום הבכורה Heut"), "It’s Psychedelic Baby Magazine", "Apr 2025", "https://www.psychedelicbabymag.com/2025/04/sivuv-by-refaim-new-album-heut.html"],
           ],
         },
         {
-          heading: "Radio broadcasts",
+          heading: t("Radio broadcasts", "שידורי רדיו"),
           items: [
             ["Such a Weird Memory", "KZradio", "21 Nov 2026", "https://www.kzradio.net/shows/asaf-kaplan-show/70466"],
             ["Mental Skull", "KZradio", "26 Oct 2026", "https://www.kzradio.net/shows/migdalor/70159"],
             ["Blue Velvet · <bdi lang='he'>באולפן עם רפאים</bdi>", "KZradio", "3 Mar 2026", "https://www.kzradio.net/shows/blue-velvet/67988"],
-            ["Shaking Dust from Indienegev", "KZradio", "17 Nov 2025", "https://www.kzradio.net/shows/or-bazaviot/66802", "https://kzradio.podbean.com/e/uri-zer-aviv-shaking-dust-from-indienegev-17-11-25/"],
+            [t("Shaking Dust from Indienegev", "מנערים אבק מאינדינגב"), "KZradio", "17 Nov 2025", "https://www.kzradio.net/shows/or-bazaviot/66802", "https://kzradio.podbean.com/e/uri-zer-aviv-shaking-dust-from-indienegev-17-11-25/"],
           ],
         },
       ].map(({ heading, items }) => `
@@ -157,10 +184,10 @@ document.body.innerHTML = /* HTML */ `
             ${items.map(([title, source, date, url, replay]) => `
               <li>
                 <a class="spread" href="${url}" target="_blank" rel="noopener noreferrer">
-                  <span><strong>${title}</strong>${source} · ${date}</span>
+                  <span><strong>${title}</strong><bdi>${source}</bdi> · ${pressDate(date)}</span>
                   ${icons.external}
                 </a>
-                ${replay ? `<a class="replay" href="${replay}" target="_blank" rel="noopener noreferrer">Listen on Podbean ${icons.external}</a>` : ""}
+                ${replay ? `<a class="replay" href="${replay}" target="_blank" rel="noopener noreferrer">${t("Listen on Podbean", "להאזנה ב־Podbean")} ${icons.external}</a>` : ""}
               </li>
             `).join("")}
           </ul>
@@ -171,9 +198,9 @@ document.body.innerHTML = /* HTML */ `
   <footer>
     <div class="shell">
       <div class="spread cta">
-        <h2>Bring Refaim to your stage.</h2>
+        <h2>${t("Bring Refaim to your stage.", "רפאים על הבמה שלכם")}</h2>
         <button class="pill light contact">
-          Booking inquiry
+          ${t("Booking inquiry", "הזמנת הופעה")}
           <i>${icons.external}</i>
         </button>
       </div>
@@ -183,29 +210,29 @@ document.body.innerHTML = /* HTML */ `
           <a href="${band.instagram}">Instagram</a>
           <a href="${band.bandcamp}">Bandcamp</a>
           <a href="https://www.youtube.com/watch?v=${band.videos[0].youtube}">YouTube</a>
-          <a href="${band.links}">Streaming platforms</a>
+          <a href="${band.links}">${t("Streaming platforms", "כל שירותי ההאזנה")}</a>
           <a href="mailto:${band.email}">${band.email}</a>
         </div>
       </div>
     </div>
   </footer>
-  <dialog id="viewer" aria-label="Refaim photography by Daniel Bear" data-lenis-prevent>
+  <dialog id="viewer" dir="ltr" aria-label="${t("Refaim photography by Daniel Bear", "רפאים בצילומיו של Daniel Bear")}" data-lenis-prevent>
     <div class="spread">
-      <span aria-live="polite" id="position"></span>
-      <button class="close chip">${icons.close} Close</button>
+      <span aria-live="polite" id="position" dir="ltr"></span>
+      <button class="close chip">${icons.close} ${t("Close", "סגירה")}</button>
     </div>
     <img alt="" />
     <div class="spread">
-      <button id="previous" aria-label="Previous photo">${icons.arrow}</button>
+      <button id="previous" aria-label="${t("Previous photo", "התמונה הקודמת")}">${icons.arrow}</button>
       <span>© Daniel Bear</span>
-      <button id="next" aria-label="Next photo">${icons.arrow}</button>
+      <button id="next" aria-label="${t("Next photo", "התמונה הבאה")}">${icons.arrow}</button>
     </div>
   </dialog>
   <dialog id="listen" aria-labelledby="nowPlaying" data-lenis-prevent>
     <section>
       <div class="spread">
         <h2 id="nowPlaying"></h2>
-        <button class="close chip" autofocus>${icons.close} Close</button>
+        <button class="close chip" autofocus>${icons.close} ${t("Close", "סגירה")}</button>
       </div>
       <div id="media"></div>
       <div class="row">
@@ -218,34 +245,34 @@ document.body.innerHTML = /* HTML */ `
       </div>
     </section>
   </dialog>
-  <dialog id="menu" aria-label="Main menu" data-lenis-prevent>
+  <dialog id="menu" aria-label="${t("Main menu", "תפריט ראשי")}" data-lenis-prevent>
     <div class="shell spread">
       ${brand}
-      <button class="chip close">${icons.close} Close</button>
+      <button class="chip close">${icons.close} ${t("Close", "סגירה")}</button>
     </div>
     <nav class="shell"></nav>
   </dialog>
-  <dialog id="request" aria-label="Booking inquiry" data-lenis-prevent>
+  <dialog id="request" aria-label="${t("Booking inquiry", "הזמנת הופעה")}" data-lenis-prevent>
     <div class="box">
-      <button aria-label="Close" class="close"><i>${icons.close}</i></button>
+      <button aria-label="${t("Close", "סגירה")}" class="close"><i>${icons.close}</i></button>
       <form>
-        <div class="eye">Booking inquiry</div>
-        <h2>Tell us about your show.</h2>
+        <div class="eye">${t("Booking inquiry", "הזמנת הופעה")}</div>
+        <h2>${t("Tell us about your show.", "ספרו לנו על האירוע")}</h2>
         <label>
-          Name
+          ${t("Name", "שם")}
           <input
-            name="name"
+            name="name" dir="auto"
             maxlength="80"
             required
-            placeholder="Your name"
+            placeholder="${t("Your name", "שם מלא")}"
             autocomplete="name"
           />
         </label>
         <label>
-          Email
+          ${t("Email", "דוא״ל")}
           <input
             name="email"
-            type="email"
+            type="email" dir="ltr"
             maxlength="120"
             required
             placeholder="you@company.com"
@@ -253,26 +280,26 @@ document.body.innerHTML = /* HTML */ `
           />
         </label>
         <label>
-          Event
+          ${t("Event", "פרטי האירוע")}
           <textarea
-            name="event"
+            name="event" dir="auto"
             maxlength="500"
             rows="4"
             required
-            placeholder="Date, venue, city and budget"
+            placeholder="${t("Date, venue, city and budget", "תאריך, מקום, עיר ותקציב")}"
           ></textarea>
         </label>
 
         <p>
-          Send via your email app to
+          ${t("Send via your email app to", "הפנייה תישלח דרך אפליקציית המייל שלכם לכתובת")}
           <a href="mailto:${band.email}">${band.email}</a>.
         </p>
         <div class="row choices">
           <button class="pill" type="submit">
-            Open email<i>${icons.external}</i>
+            ${t("Open email", "פתיחת מייל")}<i>${icons.external}</i>
           </button>
           <button type="button" class="pill outline" id="copy">
-            Copy inquiry
+            ${t("Copy inquiry", "העתקת הפנייה")}
           </button>
         </div>
         <p id="status" role="status"></p>
@@ -280,7 +307,7 @@ document.body.innerHTML = /* HTML */ `
           id="manual"
           readonly
           hidden
-          aria-label="Inquiry to copy"
+          aria-label="${t("Inquiry to copy", "פנייה להעתקה")}"
         ></textarea>
       </form>
     </div>
@@ -293,6 +320,12 @@ const $ = (s) => document.querySelector(s),
   reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Viewport scaling and scrolling
+const language = $("#language");
+const alternate = new URL(location.href);
+alternate.hash = "";
+if (hebrew) alternate.searchParams.delete("lang");
+else alternate.searchParams.set("lang", "he");
+language.href = alternate.href;
 const grid = () => {
   const size = 16 - 16 * ((1920 - innerWidth) / 1920) * 0.6666;
   root.style.fontSize = size > 16 ? size + "px" : "";
@@ -330,13 +363,13 @@ const menu = $("#menu"),
 
 // Navigation and band content
 const links = [
-  ["Home", "#home"],
-  ["Live", "#live"],
-  ["Music", "#works"],
-  ["About", "#about"],
-  ["Gallery", "#gallery"],
-  ["Press & Radio", "#press"],
-  ["Contact", ""],
+  [t("Home", "בית"), "#home"],
+  [t("Live", "הופעות"), "#live"],
+  [t("Music", "מוזיקה"), "#works"],
+  [t("About", "על הלהקה"), "#about"],
+  [t("Gallery", "גלריה"), "#gallery"],
+  [t("Press & Radio", "עיתונות ורדיו"), "#press"],
+  [t("Contact", "יצירת קשר"), ""],
 ];
 for (const nav of all("nav"))
   nav.innerHTML = links
@@ -355,24 +388,25 @@ let current = 0;
 function showPhoto(index) {
   current = (index + photos.length) % photos.length;
   photo.src = "gallery/" + photos[current] + ".jpg";
-  photo.alt = "Refaim by Daniel Bear, photo " + (current + 1);
+  photo.alt = t("Refaim by Daniel Bear, photo ", "רפאים בצילום Daniel Bear, תמונה ") + (current + 1);
   $("#position").textContent = photos[current] + " / " + photos.length;
 }
 for (const [index, id] of photos.entries()) {
   const button = document.createElement("button");
   button.setAttribute("aria-haspopup", "dialog");
-  button.innerHTML = `<img src="gallery/thumb-${id}.jpg" loading="lazy" alt="View Refaim photo ${id}">`;
+  button.innerHTML = `<img src="gallery/thumb-${id}.jpg" loading="lazy" alt="${t("View Refaim photo ", "הצגת תמונה של רפאים ")}${id}">`;
   button.onclick = () => {
     showPhoto(index);
     openDialog(viewer);
   };
   $("#photos").append(button);
 }
-expand.textContent = "View all " + photos.length + " photos";
+const allPhotosLabel = t(`View all ${photos.length} photos`, `לכל ${photos.length} התמונות`);
+expand.textContent = allPhotosLabel;
 expand.onclick = () => {
   const expanded = $("#photos").classList.toggle("expanded");
   expand.setAttribute("aria-expanded", expanded);
-  expand.textContent = expanded ? "Show less" : "View all " + photos.length + " photos";
+  expand.textContent = expanded ? t("Show less", "הצגת פחות תמונות") : allPhotosLabel;
   if (expanded) $("#photos button:nth-child(7)").focus({ preventScroll: true });
   else goTo("#gallery");
 };
@@ -405,7 +439,7 @@ function playRelease(record, track) {
   stopFilm();
   const frame = document.createElement("iframe");
   const [title, start] = track ?? [record.title, 0];
-  frame.title = track ? title + " on YouTube" : record.title + " on Bandcamp";
+  frame.title = track ? title + t(" on YouTube", " ב־YouTube") : record.title + t(" on Bandcamp", " ב־Bandcamp");
   frame.allow = "encrypted-media; picture-in-picture; fullscreen";
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   if (track) {
@@ -432,7 +466,7 @@ function trackButton(record, track, index) {
   const duration =
     Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
   const button = document.createElement("button");
-  button.setAttribute("aria-label", "Open " + name + " on YouTube");
+  button.setAttribute("aria-label", t("Open " + name + " on YouTube", "פתיחת " + name + " ב־YouTube"));
   button.setAttribute("aria-haspopup", "dialog");
   button.innerHTML = `<span class="trackPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></span>
    <span>${name}</span><span>${duration}</span>`;
@@ -448,9 +482,9 @@ function selectAlbum(id) {
     button.setAttribute("aria-pressed", button.dataset.album === id),
   );
   $("#cover").src = id + ".webp";
-  $("#cover").alt = record.title + " cover artwork";
+  $("#cover").alt = t(record.title + " cover artwork", "עטיפת האלבום " + record.title);
   $("#details").innerHTML =
-    `<small>${record.label} · ${record.tracks.length} tracks</small><h3>${record.title}</h3>`;
+    `<small>${t(record.label, record.label.replace("EP", "מיני־אלבום").replace("LP", "אלבום"))} · ${record.tracks.length} ${t("tracks","קטעים")}</small><h3>${record.title}</h3>`;
   $("#tracks").replaceChildren(
     ...record.tracks.map((track, index) => trackButton(record, track, index)),
   );
@@ -497,7 +531,7 @@ for (const button of all("[data-film]")) {
   button.onclick = () => {
     stopFilm();
     const frame = document.createElement("iframe");
-    frame.title = video.title;
+    frame.title = t(video.title, "קליפ של רפאים · " + video.title);
     frame.src =
       "https://www.youtube-nocookie.com/embed/" + video.youtube + "?rel=0&playsinline=1&autoplay=1";
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
@@ -515,7 +549,7 @@ const concerts = band.shows
 $("#dates").innerHTML = concerts
   .map(
     (show) =>
-      `<div class="spread"><span>${show.date}</span><strong>${show.venue} · ${show.city}</strong>${show.tickets ? `<a href="${show.tickets}">Tickets ↗</a>` : ""}</div>`,
+      `<div class="spread"><span>${show.date}</span><strong>${show.venue} · ${show.city}</strong>${show.tickets ? `<a href="${show.tickets}">${t("Tickets","כרטיסים")} ↗</a>` : ""}</div>`,
   )
   .join("");
 
@@ -546,7 +580,7 @@ for (const dialog of [menu, request, listen, viewer]) {
 const toTop = $("#toTop");
 new IntersectionObserver(([entry]) => {
   toTop.hidden = entry.isIntersecting;
-}).observe($("#home"));
+}, { rootMargin: "-2px 0px 0px" }).observe($("#home"));
 
 function goTo(hash, immediate = true) {
   const target = document.getElementById(hash.slice(1)) || $("#home");
@@ -594,9 +628,9 @@ document.addEventListener("click", async (event) => {
 // The user's email app sends the inquiry. No form data goes to a server.
 function draft() {
   const values = new FormData(form);
-  const subject = "Refaim booking inquiry";
+  const subject = t("Refaim booking inquiry", "הזמנת הופעה של רפאים");
   const body = [
-    "Hello Refaim,",
+    t("Hello Refaim,", "שלום רפאים,"),
     "",
     values.get("event").trim(),
     "",
@@ -609,7 +643,7 @@ const statusText = $("#status");
 form.oninput = ({ target }) => {
   if (target.required) {
     const blank = target.value && !target.value.trim();
-    target.setCustomValidity(blank ? "Please enter more than spaces." : "");
+    target.setCustomValidity(blank ? t("Please enter more than spaces.", "יש להזין תוכן מלבד רווחים.") : "");
   }
   statusText.textContent = "";
   $("#manual").hidden = true;
@@ -618,17 +652,17 @@ form.onsubmit = (e) => {
   e.preventDefault();
   const { subject, body } = draft();
   statusText.textContent =
-    "Send the draft in your email app. If it doesn’t open, copy your inquiry below.";
+    t("Send the draft in your email app. If it doesn’t open, copy your inquiry below.", "שלחו את הטיוטה באפליקציית המייל. אם היא לא נפתחת, אפשר להעתיק את הפנייה כאן.");
   location.href = `mailto:${band.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 $("#copy").onclick = async () => {
   if (!form.reportValidity()) return;
   const { subject, body } = draft();
-  const content = `To: ${band.email}\nSubject: ${subject}\n\n${body}`;
+  const content = `${t("To","אל")}: ${band.email}\n${t("Subject","נושא")}: ${subject}\n\n${body}`;
   try {
     await navigator.clipboard.writeText(content);
     statusText.textContent =
-      "Copied. Paste this into your email app and send it to " +
+      t("Copied. Paste this into your email app and send it to ", "הפנייה הועתקה. הדביקו אותה במייל ושלחו לכתובת ") +
       band.email +
       ".";
   } catch {
@@ -637,7 +671,7 @@ $("#copy").onclick = async () => {
     fallback.hidden = false;
     fallback.select();
     statusText.textContent =
-      "Copy the selected text and paste it into your email app.";
+      t("Copy the selected text and paste it into your email app.", "העתיקו את הטקסט המסומן והדביקו אותו במייל.");
   }
 };
 
