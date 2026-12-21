@@ -365,6 +365,33 @@ const $ = (s) => document.querySelector(s),
   root = document.documentElement,
   reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Keep deep links and language switches immediate.
+function playIntro() {
+  const intro = document.createElement("button");
+  intro.id = "intro";
+  intro.setAttribute("aria-label", t("Skip intro", "דילוג על הפתיח"));
+  intro.innerHTML = '<img src="circle-v02.svg" alt="" draggable="false">';
+  const finish = () => {
+    intro.remove();
+    document.removeEventListener("keydown", onKey);
+    clearTimeout(timeout);
+  };
+  const onKey = (event) => {
+    if (event.key === "Escape" || event.key === "Tab") finish();
+  };
+  const timeout = setTimeout(finish, 4000);
+  document.addEventListener("keydown", onKey);
+  intro.onclick = finish;
+  intro.onanimationend = (event) => {
+    if (event.target === intro) finish();
+  };
+  intro.firstChild.onerror = finish;
+  document.body.prepend(intro);
+}
+if (!reduce && !location.hash && !document.referrer.startsWith(location.origin + "/")) {
+  playIntro();
+}
+
 // Viewport scaling and scrolling
 const language = $("#language");
 const alternate = new URL(location.href);

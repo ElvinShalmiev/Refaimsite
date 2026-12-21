@@ -171,6 +171,36 @@ header .shell,
   max-width: 98rem;
   padding: 1.25rem 4vw;
 }
+html:has(#intro) { overflow: hidden; }
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--paper);
+  animation: revealSite 3s linear forwards;
+}
+#intro img {
+  width: clamp(112px, 29vmin, 280px);
+  transform-origin: 53.4% 48%;
+  animation: spinWheel 2.55s .25s cubic-bezier(.55, 0, .86, .12) forwards,
+             zoomWheel .65s 2.15s cubic-bezier(.77, 0, .95, .22) forwards;
+}
+@keyframes spinWheel {
+  to { rotate: 9turn; }
+}
+@keyframes zoomWheel {
+  to { scale: 110; }
+}
+@keyframes revealSite {
+  0%, 91% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .brand {
   min-height: 44px;
   vertical-align: middle;
