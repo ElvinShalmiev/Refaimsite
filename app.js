@@ -70,8 +70,11 @@ document.body.innerHTML = /* HTML */ `
         <img id="portrait" src="gallery/16.jpg" alt="${t("The four members of Refaim standing among sunlit trees", "ארבעת חברי רפאים בין העצים באור השמש")}" fetchpriority="high">
         <canvas aria-hidden="true"></canvas>
         <div class="bill">
+          <p class="tagline">${t(
+            "In the space between noise and mantra<br class=mobile-break> lies the musical essence of",
+            "בחלל שבין רעש ומנטרה טמונה ההוויה המוזיקלית של להקת"
+          )}</p>
           <h1>${wordmark}</h1>
-          <p class="tagline">${t("Psychedelic rock between noise and mantra.", "רוק פסיכדלי בין רעש למנטרה.")}</p>
           <div class="actions row">
             <a class="pill light" href="#works">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>

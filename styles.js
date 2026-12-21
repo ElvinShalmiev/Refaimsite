@@ -314,12 +314,17 @@ h1 .wordmark {
   filter: drop-shadow(0 2px 8px #0006);
 }
 .tagline {
-  text-wrap: balance;
-  opacity: 1;
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  max-width: 88vw;
+  margin: 0 auto 1rem;
+  font-size: clamp(.875rem, 1.1vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.45;
   letter-spacing: .025em;
-  margin: 1.2rem 0 1.75rem;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px #000, 0 0 16px #000c;
 }
+@media (min-width: 641px) { .tagline .mobile-break { display: none; } }
+.bill h1 { margin-bottom: 1.75rem; }
 .actions {
   justify-content: center;
   gap: 2rem;
@@ -1197,9 +1202,7 @@ form p {
   .bill {
     padding-bottom: 3rem;
   }
-  .tagline {
-    margin: 1rem 0 1.65rem;
-  }
+  .bill h1 { margin-bottom: 1.65rem; }
   .actions {
     gap: 1.6rem;
     font-size: 0.9rem;
