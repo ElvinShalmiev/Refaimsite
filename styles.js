@@ -314,6 +314,7 @@ h1 .wordmark {
   filter: drop-shadow(0 2px 8px #0006);
 }
 .tagline {
+  text-wrap: balance;
   opacity: 1;
   font-size: clamp(1rem, 1.35vw, 1.25rem);
   letter-spacing: .025em;
@@ -485,6 +486,22 @@ footer h2 {
 }
 .members p {
   margin-top: 0.2rem;
+}
+#about .biography > * + * { margin-block-start: 1em; }
+#about blockquote {
+  padding-inline-start: 1.25rem;
+  border-inline-start: 2px solid var(--gold);
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+@media (min-width: 768px) {
+  #about .photo {
+    position: sticky;
+    top: 5vh;
+    align-self: start;
+    width: 100%;
+    max-height: 90vh;
+  }
 }
 #about {
   border-top: 1px solid var(--line);

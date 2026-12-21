@@ -71,7 +71,7 @@ document.body.innerHTML = /* HTML */ `
         <canvas aria-hidden="true"></canvas>
         <div class="bill">
           <h1>${wordmark}</h1>
-          <p class="tagline">${t("Between noise and mantra.", "בין רעש למנטרה.")}</p>
+          <p class="tagline">${t("Psychedelic rock between noise and mantra.", "רוק פסיכדלי בין רעש למנטרה.")}</p>
           <div class="actions row">
             <a class="pill light" href="#works">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
@@ -158,18 +158,29 @@ document.body.innerHTML = /* HTML */ `
       <div>
         <span class="eye">${t("Psychedelic rock · South Tel Aviv · רפאים", "רוק פסיכדלי · דרום תל אביב")}</span>
         <h2>${t("About", "על הלהקה")}</h2>
-        <p id="statement">
-          ${t(
-            "Between noise and mantra, Refaim draw on dreams, nature and an animistic sense of the world. On stage, the four musicians turn those influences into a shared ritual.",
-            "בחלל שבין רעש ומנטרה טמונה ההוויה המוזיקלית של רפאים. ארבעת חברי הלהקה שואבים השראה מחלומות, מהטבע ומהתודעה האנימיסטית והופכים את ההופעה לטקס משותף."
-          )}
-        </p>
-        <p class="sound">
-          ${t(
-            "Voices chant over Mediterranean rhythms. Indian ragas and free-flowing jazz meet the steady pulse of krautrock. Across two European tours and festival stages back home, Refaim have shaped a live show that feels at once contemporary and ancient, wrapped in smoke and light.",
-            "שירי ערש ומזמורי תפילה פוגשים מקצבים וסולמות ים־תיכוניים, ראגות הודיות, ג׳אז ורוקנרול חזרתי. בשני סיבובי הופעות באירופה ועל במות הפסטיבלים בארץ התגבש המופע של רפאים, שנע בין סאונד עכשווי לטקס עתיק אפוף עשן ואור."
-          )}
-        </p>
+        <p id="statement">${t(
+          "In the space between noise and mantra lies the musical essence of REFAIM.",
+          "בחלל שבין רעש ומנטרה טמונה ההוויה המוזיקלית של להקת רפאים."
+        )}</p>
+        <div class="sound biography">
+          ${t(`
+            <p>Drawing inspiration from dreams, nature, and an animistic sense of existence, the band creates immersive sonic journeys that unfold as a shared experience of space and time.</p>
+            <p>REFAIM’s music draws on generations of psychedelia, weaving together tribal chants, Indian ragas, Mediterranean rhythms and scales, expressive jazz, rock ’n’ roll, and krautrock. These influences flow together into a profound, ritualistic listening experience.</p>
+            <p>Together, the four musicians create an atmosphere of mystery, drifting between a rich contemporary sound and an ancient ritual shrouded in smoke and light.</p>
+            <p>REFAIM’s debut album, Heut (Being), came out in 2025 on Sound Effect Records.</p>
+            <p>In October 2026, the band released the four-track EP Olam Ha Tal (This Dewdrop World), taking its title from a haiku by the Japanese poet Kobayashi Issa on the impermanence of existence:</p>
+            <blockquote>This dewdrop world –<br>is a dewdrop world,<br>and yet…</blockquote>
+            <p>Two European tours over the past year and numerous festival appearances have shaped REFAIM into a distinctive and compelling live act.</p>
+          `, `
+            <p>מתוך חלומות, עולם הטבע והתודעה האנימיסטית יונקת הלהקה השראה ומתרגמת את צליליה לחוויית משך קולקטיבית.</p>
+            <p>המוזיקה של חברי ההרכב נשענת על קורי העכביש של הפסיכדליה לדורותיה – החל משירה שבטית, ראגות הודיות, ריתמוס וסולמות ים־תיכוניים, ג׳אז אקספרסיבי, רוקנרול וקראוט. כל אלה נשפכים יחדיו אל הנהר המוזיקלי של רפאים ויוצרים חוויית האזנה ריטואליסטית עמוקה.</p>
+            <p>בניגונם ארבעת חברי ההרכב מייצרים איכות של מסתורין השטה בין סאונד מודרני עשיר לטקס עתיק אפוף עשן וזוהר. היצירה הענפה של רפאים, המשלבת שירי ערש, מזמורי תפילה וצלילות רוקנרול רפטטיביות, מציבה את ההרכב בתור אחד הקולות הייחודיים בסצנת האינדי הישראלית.</p>
+            <p>אלבום הבכורה של רפאים, ״היות״, יצא ב־2025 בלייבל היווני <bdi>Sound Effect Records</bdi>.</p>
+            <p>באוקטובר 2026 הלהקה הוציאה EP קצר בעל ארבעה קטעים בשם ״עולם הטל״ (על שם ההייקו של המשורר היפני קוביאשי איסה, העוסק בארעיות הקיום).</p>
+            <blockquote>עולם הטל<br>אכן עולם הטל<br>ובכל זאת.</blockquote>
+            <p>אחרי שני טורים אירופאיים בשנה החולפת ושלל הופעות במיני פסטיבלים בארץ, רפאים התגבשה להיות תופעת לייב מסקרנת, מושכת וייחודית.</p>
+          `)}
+        </div>
         <div class="discography" role="group" aria-label="${t("Releases", "אלבומים")}">
           ${band.releases.map(({ id, title, label }) => `
             <a href="#works" data-release="${id}">
