@@ -153,9 +153,9 @@ document.body.innerHTML = /* HTML */ `
     <section class="shell" id="about">
       <div class="photo">
         <img
-          src="gallery/22.jpg"
+          src="gallery/43.jpg"
           loading="lazy"
-          alt="${t("Refaim beneath a citrus tree", "חברי רפאים מתחת לעץ הדר")}"
+          alt="${t("Refaim wearing sunglasses in a sunlit grove", "חברי רפאים במשקפי שמש בחורשה מוארת")}"
         />
       </div>
       <div>

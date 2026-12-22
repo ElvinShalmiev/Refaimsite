@@ -387,13 +387,13 @@ i {
 .photo {
   overflow: hidden;
 
-  aspect-ratio: 1152 / 1066;
+  aspect-ratio: 1600 / 1067;
 }
 .photo img {
   object-fit: cover;
   width: 100%;
   height: 100%;
-  object-position: 36% 50%;
+  object-position: center;
 }
 #about h2,
 .sectionHead h2,
