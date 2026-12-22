@@ -767,10 +767,7 @@ figcaption a {
   gap: clamp(.45rem, 1vw, 1rem);
   margin-block: 2rem;
 }
-#photos:not(.expanded) button:nth-child(n+7) {
-  display: none;
-}
-#photos button {
+#photos span {
   aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--line);
@@ -783,25 +780,9 @@ figcaption a {
   transition: transform .25s var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  #photos button:hover img { transform: scale(1.035); }
+  #photos span:hover img { transform: scale(1.035); }
 }
-#expand { display: flex; margin: auto; }
-#viewer {
-  padding: 0 4vw;
-  font-size: .875rem;
-  color: var(--surface);
-}
-#viewer .spread { min-height: 3.75rem; }
-#viewer img {
-  width: 100%;
-  height: 0;
-  flex: 1;
-  object-fit: contain;
-  touch-action: pan-y pinch-zoom;
-}
-#viewer button { min-width: 44px; min-height: 44px; }
-#viewer svg { font-size: 1.4rem; }
-#previous svg { transform: rotate(180deg); }
+#expand { display: flex; width: fit-content; margin: auto; }
 @media (max-width: 767px) {
   #photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #gallery .spread { flex-direction: column; }

@@ -33,6 +33,7 @@ const icons = {
   arrow: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
   close: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg>`,
 };
+const galleryUrl = "https://danielbear.pixieset.com/refaim/";
 const wordmark = `<img class="wordmark" src="refaim-${t("en", "he")}.svg" alt="${t("REFAIM", "רפאים")}">`;
 const brand = `<span class="brand"><img class="seal" src="refaim-symbol.svg" alt="">${wordmark}</span>`;
 const epkFile = t("REFAIM-EPK-EN.pdf", "REFAIM-EPK-HE.pdf");
@@ -209,8 +210,14 @@ document.body.innerHTML = /* HTML */ `
         <h2>${t("Gallery", "גלריה")}</h2>
         <span>${t("Photography by Daniel Bear", "צילום · Daniel Bear")}</span>
       </div>
-      <div id="photos"></div>
-      <button class="pill outline" id="expand" aria-controls="photos" aria-expanded="false"></button>
+      <a id="photos" href="${galleryUrl}" aria-label="${t("Open Daniel Bear’s gallery on Pixieset", "פתיחת הגלריה של Daniel Bear ב־Pixieset")}">
+        ${["01", "02", "03", "04", "05", "06"].map(id =>
+          `<span><img src="gallery/thumb-${id}.jpg" loading="lazy" alt=""></span>`
+        ).join("")}
+      </a>
+      <a class="pill outline" id="expand" href="${galleryUrl}">
+        ${t("View gallery on Pixieset", "לגלריה ב־Pixieset")} ${icons.external}
+      </a>
     </section>
     <section id="press" class="shell">
       <h2>${t("Press &amp; Radio", "עיתונות ורדיו")}</h2>
@@ -275,18 +282,6 @@ document.body.innerHTML = /* HTML */ `
       </div>
     </div>
   </footer>
-  <dialog id="viewer" dir="ltr" aria-label="${t("Refaim photography by Daniel Bear", "רפאים בצילומיו של Daniel Bear")}" data-lenis-prevent>
-    <div class="spread">
-      <span aria-live="polite" id="position" dir="ltr"></span>
-      <button class="close chip">${icons.close} ${t("Close", "סגירה")}</button>
-    </div>
-    <img alt="" />
-    <div class="spread">
-      <button id="previous" aria-label="${t("Previous photo", "התמונה הקודמת")}">${icons.arrow}</button>
-      <span>© Daniel Bear</span>
-      <button id="next" aria-label="${t("Next photo", "התמונה הבאה")}">${icons.arrow}</button>
-    </div>
-  </dialog>
   <dialog id="listen" aria-labelledby="nowPlaying" data-lenis-prevent>
     <section>
       <div class="spread">
@@ -454,7 +449,7 @@ const links = [
   [t("Live", "הופעות"), "#live"],
   [t("Music", "מוזיקה"), "#works"],
   [t("About", "על הלהקה"), "#about"],
-  [t("Gallery", "גלריה"), "#gallery"],
+  [t("Gallery", "גלריה"), galleryUrl],
   [t("Press & Radio", "עיתונות ורדיו"), "#press"],
   [t("Contact", "יצירת קשר"), ""],
 ];
@@ -464,61 +459,6 @@ for (const nav of all("nav"))
       url ? `<a href="${url}">${label}</a>` : `<button class="contact">${label}</button>`,
     )
     .join("");
-
-// Photos in Daniel Bear’s collection order.
-const viewer = $("#viewer");
-const photo = $("#viewer img");
-const expand = $("#expand");
-const photos = Array.from({ length: 68 }, (_, i) => String(i + 1).padStart(2, "0"));
-let current = 0;
-
-function showPhoto(index) {
-  current = (index + photos.length) % photos.length;
-  photo.src = "gallery/" + photos[current] + ".jpg";
-  photo.alt = t("Refaim by Daniel Bear, photo ", "רפאים בצילום Daniel Bear, תמונה ") + (current + 1);
-  $("#position").textContent = photos[current] + " / " + photos.length;
-}
-for (const [index, id] of photos.entries()) {
-  const button = document.createElement("button");
-  button.setAttribute("aria-haspopup", "dialog");
-  button.innerHTML = `<img src="gallery/thumb-${id}.jpg" loading="lazy" alt="${t("View Refaim photo ", "הצגת תמונה של רפאים ")}${id}">`;
-  button.onclick = () => {
-    showPhoto(index);
-    openDialog(viewer);
-  };
-  $("#photos").append(button);
-}
-const allPhotosLabel = t(`View all ${photos.length} photos`, `לכל ${photos.length} התמונות`);
-expand.textContent = allPhotosLabel;
-expand.onclick = () => {
-  const expanded = $("#photos").classList.toggle("expanded");
-  expand.setAttribute("aria-expanded", expanded);
-  expand.textContent = expanded ? t("Show less", "הצגת פחות תמונות") : allPhotosLabel;
-  if (expanded) $("#photos button:nth-child(7)").focus({ preventScroll: true });
-  else goTo("#gallery");
-};
-$("#previous").onclick = () => showPhoto(current - 1);
-$("#next").onclick = () => showPhoto(current + 1);
-viewer.onkeydown = (event) => {
-  if (event.key === "ArrowLeft") showPhoto(current - 1);
-  if (event.key === "ArrowRight") showPhoto(current + 1);
-};
-viewer.onclick = (event) => {
-  if (event.target === viewer) closeDialog(viewer);
-};
-let swipeStart;
-photo.ontouchstart = (event) => {
-  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-};
-photo.ontouchend = (event) => {
-  if (!swipeStart) return;
-  const end = event.changedTouches[0];
-  const dx = end.clientX - swipeStart.clientX;
-  if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - swipeStart.clientY))) {
-    showPhoto(current + (dx < 0 ? 1 : -1));
-  }
-  swipeStart = null;
-};
 
 // Render tracks locally. Load a single third-party player only after a click.
 const listen = $("#listen");
@@ -674,7 +614,7 @@ async function closeDialog(dialog) {
   dialog.close();
   lock(false);
 }
-for (const dialog of [menu, request, listen, viewer]) {
+for (const dialog of [menu, request, listen]) {
   dialog.oncancel = (event) => {
     event.preventDefault();
     closeDialog(dialog);
